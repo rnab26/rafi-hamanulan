@@ -26,7 +26,7 @@ WA_TEXT = "שלום רפי, הגעתי מהאתר. אני צריך מנעולן.
 WA_TEXT_PRINT = "שלום רפי, אני צריך מנעולן. הכתובת שלי: "     # message des QR imprimés (autocollants, cartes, flyers) — ne pas changer (déjà imprimé)
 # Shabbat (règle de Rafi, 23 nov. 2026) : vendredi, arrêt 3 h avant l'allumage des bougies ; reprise 1 h 30 après la havdala (Netanya, Hebcal).
 # Mis à jour CHAQUE SEMAINE par la tâche planifiée « suivi quotidien » (aussi le calendrier Google Ads). Arrondi : fin au 1/4 h inférieur, reprise au 1/4 h supérieur.
-SHABBAT = {"week": "2026-11-27", "candles": "16:15", "havdalah": "17:15", "fri_end": "13:15", "sat_start": "18:45"}
+SHABBAT = {"week": "2026-12-04", "candles": "16:15", "havdalah": "17:15", "fri_end": "13:15", "sat_start": "18:45"}
 NTFY_TOPIC = "rafi-hamanulan-a7f3c91e5d2b48c6"   # alertes téléphone (appli ntfy) à chaque clic WhatsApp / appel / demande de rappel. Aucune donnée personnelle envoyée.
 # Formulaire « רוצים שאחזור אליכם? » = Google Form du compte refamanoulan (créé le 23 nov., e-mail à chaque réponse). Vide = formulaire masqué.
 CALLBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf5sx8Da9B3xSk8c0ei16FSKBKweO9yhqSrOW_0EtbbQnj1hQ/formResponse"
