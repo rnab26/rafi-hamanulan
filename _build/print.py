@@ -42,7 +42,7 @@ ITEMS["carte-visite-90x50"] = ("90mm", "50mm", HEAD + BASE_CSS + """
 .b .q{background:#fff;border-radius:2.5mm;padding:1.2mm;text-align:center}.b .q img{width:100%;display:block}.b .q span{color:#1A56DB;font-size:2.2mm;font-weight:700}
 </style></head><body><div class="pg f"><div class="top"><div class="mk">""" + KEY + """</div><div><b>""" + NAME + """</b><small>מנעולן – מגיע אליכם בקטנוע</small></div></div>
 <div><div class="p ph">""" + PHONE + """</div><div class="s">זמין 24 שעות בימים א׳–ה׳ · שישי <span class="tm">09:00–16:00</span> · מוצ״ש עד חצות</div></div></div>
-<div class="pg b"><ul><li>פריצת דלתות ופלדלתות</li><li>החלפת צילינדרים</li><li>תיקון והחלפת מנעולים</li><li>פתיחת כספות</li><li>שדרוג מיגון</li></ul>
+<div class="pg b"><ul><li>פריצת דלתות ופלדלתות</li><li>החלפת צילינדרים</li><li>החלפת מנגנונים ומנעולים</li><li>פתיחת כספות</li><li>שדרוג מיגון</li></ul>
 <div class="q"><img src=\"""" + QR + """\"><span>שלחו וואטסאפ</span></div></div></body></html>""")
 
 # 3) Flyer A6 105x148 mm pour boîtes aux lettres / tableaux d'immeuble
@@ -58,7 +58,7 @@ ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 3mm;font
 .q{background:#fff;border-radius:2.5mm;padding:1.2mm;text-align:center}.q img{width:100%;display:block}.q span{color:#1A56DB;font-size:2.3mm;font-weight:700}
 </style></head><body><div class="ph-img" style="background-image:url('""" + img_uri("public/img/g1.webp") + """')"><div class="badge"><b>~""" + str(ETA) + """ דק׳</b>הגעה בקטנוע</div></div>
 <div class="c"><h1>ננעלתם בחוץ?<br>מנעולן קרוב אליכם.</h1><p class="sub">""" + NAME + """ – מחיר ברור לפני העבודה, ישירות מול בעל המקצוע.</p>
-<ul><li>פריצת דלתות</li><li>החלפת צילינדר</li><li>תיקון מנעולים</li><li>פתיחת כספות</li><li>שדרוג מיגון</li><li>לבית ולעסק</li></ul>
+<ul><li>פריצת דלתות</li><li>החלפת צילינדר</li><li>החלפת מנגנונים</li><li>פתיחת כספות</li><li>שדרוג מיגון</li><li>לבית ולעסק</li></ul>
 <div class="bot"><div><div class="p ph">""" + PHONE + """</div><small>24 שעות בימי חול · שישי עד <span class="tm">16:00</span> · מוצ״ש עד חצות</small></div><div class="q"><img src=\"""" + QR + """\"><span>וואטסאפ</span></div></div></div></body></html>""")
 
 # 4) Stickers scooter (vinyle extérieur) : fond noir, illustration serrure, format en largeur.
