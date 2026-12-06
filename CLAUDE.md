@@ -77,6 +77,8 @@
 
 - 4 déc. 2026 (suivi) : mot-clé « החלפת מנעול » mis en PAUSE (règle des 40 ₪ : 44,85 ₪, 0 contact sur 20 nov.–3 déc. ; beaucoup de recherches de prix, désormais en négatif → peut être retesté). Annonce « פריצת דלתות » de la #2 : titres « פריצה והחלפת צילינדר » et « החלפת צילינדר ומנגנון » ajoutés, description « איבדתם מפתח או שהמנעול נתקע? פריצה והחלפת צילינדר במקום, מחיר ברור מראש. » à la place de celle qui listait les services (point h du 30 nov. FAIT, via Chrome). 50/50 indexées.
 
+- 6 déc. 2026 (suivi) : Shabbat 11–12 déc. → reprise samedi **19:00** (havdala 17:16) : site, calendriers des 2 campagnes et composant Appel (sam. 19:00–23:45) mis à jour. Négatifs « שעון », « שי המנעולן » ajoutés aux 2 campagnes. Nouvel avis 5★ (Liat, 4 déc. ; 13 avis) non répondu (à faire en session avec Rafi). 50/50 indexées.
+
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
 - Cloudflare : secret réseau Bearer sur `api.cloudflare.com` (token « claude », Zone DNS Edit, All zones, sans expiration), vérifié OK le 3 nov. Zone rafihamanulan.co.il = `5c83406223612057357ae7ed46edbee6` : 2 CNAME (@, www → rafi-hamanulan.onrender.com, DNS only) + TXT google-site-verification (ne pas supprimer).
