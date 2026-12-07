@@ -775,6 +775,7 @@ PRICES = [
 ("int", "דלתות פנים ושערי כניסה", "p-intmech", "",
  [("#", "דלתות פנים – החלפה"),
   ("סט ידיות לדלת פשוטה / דלת פנים", 150, None, "t-inthandles"),
+  ("החלפת ידיות – דלת שער כניסה, בניין, דלת אש ועוד", 250, None, "t-firehandle"),   # 7 déc. 2026 (Rafi, photo de lui)
   ("החלפת צילינדר פשוט + 3 מפתחות", 240, None, "t-simplecyl"), ("החלפת מנגנון", 250, None, "t-intlock.svg"),
   ("החלפת מנגנון + צילינדר", 430, None, "t-intdoor", 500),
   ("#", "דלתות פנים – פריצה + החלפה", ("🔓 פריצת הדלת", "⚙️ חלקים חדשים", "🔧 התקנה")),
@@ -796,12 +797,14 @@ def _pkey(r):
     l, p, t = r[0], r[1], r[2]
     if p: return p
     m = _re.search(r"(\d+)", t or ""); return int(m.group(1)) if m else 0
+def _skey(r):   # les poignées (« ידיות ») restent groupées en tête du sous-titre (demande de Rafi, 7 déc. 2026), puis prix croissant
+    return (0 if "ידיות" in r[0] else 1, _pkey(r))
 def _sort_rows(rows):   # prix en ordre croissant à l'intérieur de chaque sous-titre
     out, seg = [], []
     for r in rows:
-        if r[0] == "#": out += sorted(seg, key=_pkey) + [r]; seg = []
+        if r[0] == "#": out += sorted(seg, key=_skey) + [r]; seg = []
         else: seg.append(r)
-    return out + sorted(seg, key=_pkey)
+    return out + sorted(seg, key=_skey)
 PRICES = [(g[0], g[1], g[2], g[3], _sort_rows(g[4]), g[5]) for g in PRICES]
 
 PRICE_NOTES = [f"תוספת לפי שעת הקריאה: {NIGHT_TXT}. בין 08:00 ל-20:00 – בלי תוספת. אותו דבר בכל ימות השבוע, כולל שישי ומוצאי שבת.", "כל השירותים זמינים גם לעסקים.",
