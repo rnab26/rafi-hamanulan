@@ -208,3 +208,13 @@ footer{background:#F5F5F7;border-top:0;font-size:12px}
 .cb p{margin:0 0 10px}.cbr{display:flex;flex-wrap:wrap;gap:8px}.cbr[hidden],.cbok[hidden]{display:none}
 .cbr input{flex:1 1 150px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12px;background:#fff;color:#1D1D1F}
 .cb .btn{flex:1 1 120px;justify-content:center}.cbok{color:#18A957;font-weight:600;margin:0}
+/* Langues (7 déc. 2026) : sélecteur dans l'en-tête, le menu et le pied de page ; mise en page gauche-droite pour fr/en */
+.lngs{display:flex;gap:4px;flex:none}.lng{display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 6px;border-radius:9px;background:#F5F5F7;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0}
+.nlang,.flang{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:15px}.nlang b,.flang b{color:var(--ink)}.nlang a,.flang a{color:var(--blue);text-decoration:none;font-weight:600}
+.flang{width:100%;margin:6px 0 0;font-size:13px}
+@media(max-width:380px){.logo{font-size:16px;gap:7px}.logo .mk,.logo .mk svg{width:32px;height:32px}.lng{min-width:30px;padding:0 4px}.hd .wrap{gap:6px}}
+[dir=ltr] .prows b.long{text-align:right}
+[dir=ltr] .gds .ic,[dir=ltr] .tile h3 .ic{transform:scaleX(-1)}
+[dir=ltr] .eta-badge .sc path{transform:none}
+[dir=ltr] .status{padding:8px 14px 8px 16px}
+@media(min-width:760px){[dir=ltr] .navp{left:auto;right:24px}}

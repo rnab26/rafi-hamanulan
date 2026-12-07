@@ -62,9 +62,24 @@ GA4_ID = "G-4RL79X9YXG"
 INDEXNOW_KEY = "b8684d5c82d2840ec10bbd84289ad0c2"
 # ==================================================================
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from i18n import LANG, LANGS, t, tr, fname, MISSING   # traductions fr/en (7 déc. 2026) : voir _build/i18n.py
 WA = f"https://wa.me/{WA_NUMBER}"
-WA_LINK = WA + "?text=" + __import__("urllib.parse").parse.quote(WA_TEXT)
+WA_TEXT_L = t(WA_TEXT, "Bonjour Rafi, je viens du site. J'ai besoin d'un serrurier. Mon adresse : ",
+              "Hi Rafi, I found you on the website. I need a locksmith. My address: ")
+WA_LINK = WA + "?text=" + __import__("urllib.parse").parse.quote(WA_TEXT_L)
 TODAY = CONTENT_DATE  # date fixe : le site régénéré un autre jour reste identique (contrôle GitHub)
+BRAND = t(NAME, "Rafi le Serrurier", "Rafi the Locksmith")          # nom affiché (le schema garde NAME, identique à la fiche Google)
+LOGO_TXT = t("רפי <em>המנעולן</em>", "Rafi <em>Serrurier</em>", "Rafi <em>Locksmith</em>")
+REGION_L = t(REGION, "Sharon", "Sharon")
+ZONE = t("מקיסריה ועד רמת השרון", "de Césarée à Ramat Hasharon", "from Caesarea to Ramat Hasharon")
+HOURS_DISPLAY = t(HOURS_DISPLAY,
+    [("Dimanche – jeudi", "24 h/24"), ("Vendredi", f"09:00–{SHABBAT['fri_end']}"), ("Samedi soir", f"{SHABBAT['sat_start']}–00:00")],
+    [("Sunday – Thursday", "24 hours"), ("Friday", f"09:00–{SHABBAT['fri_end']}"), ("Saturday night", f"{SHABBAT['sat_start']}–00:00")])
+SHABBAT_RULE = t(SHABBAT_RULE,
+    "Le vendredi et le samedi soir changent chaque semaine selon l'heure du Shabbat : jusqu'à 3 h avant l'entrée du Shabbat, puis reprise 1 h 30 après la sortie du Shabbat.",
+    "Friday and Saturday night change every week with Shabbat times: until 3 hours before Shabbat begins, and back 1.5 hours after Shabbat ends.")
 
 I = {  # icônes trait 24x24
 "door":'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="14.5" cy="12" r="1"/>',
@@ -132,44 +147,44 @@ CITIES = [
 ("moshavim","מושבי השרון","במושבי השרון","אודים, יקום, מכמורת, כפר ויתקין, בית יהושע, חבצלת השרון, אביחיל ועוד"),
 ]
 # slug: (à propos de la ville, conseil serrurerie propre au type d'habitat). Pas de chiffres ni de cas inventés.
-SALT = "ליד הים האוויר המלוח והחול מאיצים חלודה בצילינדרים ובמנעולי השער – אם המפתח מתחיל להיתקע או להסתובב קשה, כדאי להחליף לפני שהוא נשבר בפנים."
-PRIV = "בבית פרטי יש בדרך כלל כמה מנעולים – דלת ראשית, דלת שירות, שער, מחסן ותיבת דואר – וכדאי לבדוק את כולם בבת אחת ולהתאים צילינדר איכותי לכל דלת חיצונית."
-BLD = "בבניינים עם דלתות פלדלת ישנות ומנעולים שחוקים, החלפת צילינדר לאיכותי היא השדרוג הזול ביותר לאבטחה, ואפשר לעשות אותה בלי להחליף את הדלת."
+SALT = tr("ליד הים האוויר המלוח והחול מאיצים חלודה בצילינדרים ובמנעולי השער – אם המפתח מתחיל להיתקע או להסתובב קשה, כדאי להחליף לפני שהוא נשבר בפנים.")
+PRIV = tr("בבית פרטי יש בדרך כלל כמה מנעולים – דלת ראשית, דלת שירות, שער, מחסן ותיבת דואר – וכדאי לבדוק את כולם בבת אחת ולהתאים צילינדר איכותי לכל דלת חיצונית.")
+BLD = tr("בבניינים עם דלתות פלדלת ישנות ומנעולים שחוקים, החלפת צילינדר לאיכותי היא השדרוג הזול ביותר לאבטחה, ואפשר לעשות אותה בלי להחליף את הדלת.")
 CITY_TEXT = {
-"netanya": ("נתניה היא עיר חוף גדולה: מגדלי מגורים לאורך הים ובעיר ימים, בניינים ותיקים במרכז, ושכונות של בתים פרטיים כמו קריית השרון ורמת פולג.", SALT + " " + BLD),
-"hadera": ("חדרה משלבת מרכז עיר ותיק עם בניינים בני עשרות שנים, ושכונות חדשות יותר עם בנייה חדשה ובתים פרטיים.", BLD),
-"givat-olga": ("גבעת אולגה היא שכונה על חוף הים של חדרה, עם בניינים ובתים צמודי קרקע לא רחוק מהמים.", SALT),
-"caesarea": ("בקיסריה רוב הבתים פרטיים, לא מעט וילות עם שער, גדר ודלתות כניסה כבדות, ובנוסף פארק תעשייה עם עסקים.", SALT + " " + PRIV),
-"or-akiva": ("אור עקיבא היא עיר קטנה שבה בניינים ותיקים עומדים לצד שכונות של בתים פרטיים.", BLD),
-"jisr-az-zarqa": ("ג'סר א-זרקא הוא יישוב על חוף הים עם בתים צמודי קרקע ובניינים קטנים קרוב לשפת הים.", SALT),
-"binyamina": ("בנימינה היא מושבה ותיקה בנוף של כרמים ויקבים, וגבעת עדה שכנה לה – בעיקר בתים פרטיים עם חצר ושער.", PRIV),
-"pardes-hanna": ("פרדס חנה-כרכור היא מועצה גדולה שהתפתחה מפרדסים: שכונות רבות של בתים פרטיים, ולצדן בנייה חדשה בבניינים.", PRIV),
-"kfar-yona": ("כפר יונה היא עיר שרונית שבה בניינים ותיקים בשכונות מרכזיות לצד שכונות חדשות ובתים פרטיים.", BLD),
-"even-yehuda": ("אבן יהודה היא מושבה ותיקה עם הרבה בתים פרטיים בשכונות שקטות, חצרות ושערים.", PRIV),
-"kadima-zoran": ("קדימה-צורן מורכבת משני יישובים סמוכים עם בתים פרטיים רבים וגם בנייה חדשה בבניינים.", PRIV),
-"tel-mond": ("תל מונד היא יישוב ותיק בשרון עם בתים פרטיים רבים וחצרות, וכמה שכונות חדשות.", PRIV),
-"tayibe": ("בטייבה יש בתים פרטיים לצד בניינים, ובבית עם כמה כניסות ויחידות יש גם יותר מנעולים לשמור עליהם.", PRIV + " " + BLD),
-"tira": ("טירה היא עיר גדולה במשולש עם בתים פרטיים ובניינים בכמה שכונות.", PRIV),
-"qalansawe": ("קלנסווה היא עיר במשולש עם בתים פרטיים, בניינים ומסחר לאורך הרחובות הראשיים.", PRIV + " " + BLD),
-"pardesiya": ("פרדסיה היא יישוב קטן עם בתים פרטיים וחצרות, כמעט בלי בניינים גבוהים.", PRIV),
-"kfar-saba": ("כפר סבא היא עיר גדולה עם בניינים מכל התקופות – ממרכז העיר הוותיק ועד שכונות חדשות – ושכונות של בתים פרטיים.", BLD + " " + PRIV),
-"raanana": ("ברעננה בתים פרטיים רבים עם חצר, לצד מגדלים ובניינים חדשים במרכז העיר ובאזור התעשייה.", PRIV),
-"herzliya": ("הרצליה כוללת את הרצליה פיתוח עם וילות ושערים, מרכז עיר עם בניינים ותיקים, ושכונות קרובות לים והמרינה.", SALT + " " + PRIV),
-"hod-hasharon": ("הוד השרון היא עיר שרונית עם שכונות רבות של בתים פרטיים ובניינים חדשים יחסית.", PRIV + " " + BLD),
-"kochav-yair": ("כוכב יאיר-צור יגאל הוא יישוב קהילתי של בתים פרטיים רחבים עם חצר ושער, בקצה השרון הדרומי.", PRIV),
-"ramat-hasharon": ("רמת השרון היא עיר ירוקה סמוכה לתל אביב, עם הרבה בתים פרטיים ושכונות שקטות ובניינים חדשים בכמה מרכזים.", PRIV),
-"emek-hefer": ("עמק חפר היא מועצה אזורית של מושבים וקיבוצים ויישובים קהילתיים: בתים פרטיים, חצרות, מחסנים ומבני משק.", PRIV),
-"michmoret": ("מכמורת היא מושב על חוף הים עם בתים פרטיים וחצרות והרבה מחסנים ומבני משק.", SALT + " " + PRIV),
-"kfar-vitkin": ("כפר ויתקין הוא מושב ותיק בשרון הצפוני, לא רחוק מהים, עם בתים פרטיים וחצרות.", PRIV),
-"kfar-haim": ("כפר חיים הוא מושב בעמק חפר, עם בתים פרטיים בחצרות גדולות ומבני משק.", PRIV),
-"kfar-yedidya": ("כפר ידידיה הוא מושב קטן בעמק חפר, בתים פרטיים וחצרות עם מחסנים ושערים.", PRIV),
-"beit-yitzhak": ("בית יצחק-שער חפר הוא יישוב בעמק חפר, עם בתים פרטיים וחצרות.", PRIV),
-"udim": ("אודים הוא מושב קטן בעמק חפר, ובו בעיקר בתים פרטיים וחצרות, ומבני משק לצדם.", PRIV),
-"kfar-netter": ("כפר נטר הוא מושב קטן בעמק חפר, עם בתים פרטיים, חצרות ושערים.", PRIV),
-"tel-yitzhak": ("תל יצחק הוא מושב בעמק חפר, קרוב לחוף, עם בתים פרטיים וחצרות.", SALT + " " + PRIV),
-"bnei-zion": ("בני ציון הוא מושב בעמק חפר עם בתים פרטיים וחצרות רחבות.", PRIV),
-"yakum": ("יקום הוא קיבוץ בשרון הדרומי שהתרחב גם לשכונות של בתים פרטיים, ויש בו מבני משק ועסקים.", PRIV),
-"moshavim": ("מושבי השרון – מושבים וקיבוצים קטנים עם בתים פרטיים, חצרות, שערים ומחסנים, לעיתים רחוקים מהכביש הראשי.", PRIV),
+"netanya": (tr("נתניה היא עיר חוף גדולה: מגדלי מגורים לאורך הים ובעיר ימים, בניינים ותיקים במרכז, ושכונות של בתים פרטיים כמו קריית השרון ורמת פולג."), SALT + " " + BLD),
+"hadera": (tr("חדרה משלבת מרכז עיר ותיק עם בניינים בני עשרות שנים, ושכונות חדשות יותר עם בנייה חדשה ובתים פרטיים."), BLD),
+"givat-olga": (tr("גבעת אולגה היא שכונה על חוף הים של חדרה, עם בניינים ובתים צמודי קרקע לא רחוק מהמים."), SALT),
+"caesarea": (tr("בקיסריה רוב הבתים פרטיים, לא מעט וילות עם שער, גדר ודלתות כניסה כבדות, ובנוסף פארק תעשייה עם עסקים."), SALT + " " + PRIV),
+"or-akiva": (tr("אור עקיבא היא עיר קטנה שבה בניינים ותיקים עומדים לצד שכונות של בתים פרטיים."), BLD),
+"jisr-az-zarqa": (tr("ג'סר א-זרקא הוא יישוב על חוף הים עם בתים צמודי קרקע ובניינים קטנים קרוב לשפת הים."), SALT),
+"binyamina": (tr("בנימינה היא מושבה ותיקה בנוף של כרמים ויקבים, וגבעת עדה שכנה לה – בעיקר בתים פרטיים עם חצר ושער."), PRIV),
+"pardes-hanna": (tr("פרדס חנה-כרכור היא מועצה גדולה שהתפתחה מפרדסים: שכונות רבות של בתים פרטיים, ולצדן בנייה חדשה בבניינים."), PRIV),
+"kfar-yona": (tr("כפר יונה היא עיר שרונית שבה בניינים ותיקים בשכונות מרכזיות לצד שכונות חדשות ובתים פרטיים."), BLD),
+"even-yehuda": (tr("אבן יהודה היא מושבה ותיקה עם הרבה בתים פרטיים בשכונות שקטות, חצרות ושערים."), PRIV),
+"kadima-zoran": (tr("קדימה-צורן מורכבת משני יישובים סמוכים עם בתים פרטיים רבים וגם בנייה חדשה בבניינים."), PRIV),
+"tel-mond": (tr("תל מונד היא יישוב ותיק בשרון עם בתים פרטיים רבים וחצרות, וכמה שכונות חדשות."), PRIV),
+"tayibe": (tr("בטייבה יש בתים פרטיים לצד בניינים, ובבית עם כמה כניסות ויחידות יש גם יותר מנעולים לשמור עליהם."), PRIV + " " + BLD),
+"tira": (tr("טירה היא עיר גדולה במשולש עם בתים פרטיים ובניינים בכמה שכונות."), PRIV),
+"qalansawe": (tr("קלנסווה היא עיר במשולש עם בתים פרטיים, בניינים ומסחר לאורך הרחובות הראשיים."), PRIV + " " + BLD),
+"pardesiya": (tr("פרדסיה היא יישוב קטן עם בתים פרטיים וחצרות, כמעט בלי בניינים גבוהים."), PRIV),
+"kfar-saba": (tr("כפר סבא היא עיר גדולה עם בניינים מכל התקופות – ממרכז העיר הוותיק ועד שכונות חדשות – ושכונות של בתים פרטיים."), BLD + " " + PRIV),
+"raanana": (tr("ברעננה בתים פרטיים רבים עם חצר, לצד מגדלים ובניינים חדשים במרכז העיר ובאזור התעשייה."), PRIV),
+"herzliya": (tr("הרצליה כוללת את הרצליה פיתוח עם וילות ושערים, מרכז עיר עם בניינים ותיקים, ושכונות קרובות לים והמרינה."), SALT + " " + PRIV),
+"hod-hasharon": (tr("הוד השרון היא עיר שרונית עם שכונות רבות של בתים פרטיים ובניינים חדשים יחסית."), PRIV + " " + BLD),
+"kochav-yair": (tr("כוכב יאיר-צור יגאל הוא יישוב קהילתי של בתים פרטיים רחבים עם חצר ושער, בקצה השרון הדרומי."), PRIV),
+"ramat-hasharon": (tr("רמת השרון היא עיר ירוקה סמוכה לתל אביב, עם הרבה בתים פרטיים ושכונות שקטות ובניינים חדשים בכמה מרכזים."), PRIV),
+"emek-hefer": (tr("עמק חפר היא מועצה אזורית של מושבים וקיבוצים ויישובים קהילתיים: בתים פרטיים, חצרות, מחסנים ומבני משק."), PRIV),
+"michmoret": (tr("מכמורת היא מושב על חוף הים עם בתים פרטיים וחצרות והרבה מחסנים ומבני משק."), SALT + " " + PRIV),
+"kfar-vitkin": (tr("כפר ויתקין הוא מושב ותיק בשרון הצפוני, לא רחוק מהים, עם בתים פרטיים וחצרות."), PRIV),
+"kfar-haim": (tr("כפר חיים הוא מושב בעמק חפר, עם בתים פרטיים בחצרות גדולות ומבני משק."), PRIV),
+"kfar-yedidya": (tr("כפר ידידיה הוא מושב קטן בעמק חפר, בתים פרטיים וחצרות עם מחסנים ושערים."), PRIV),
+"beit-yitzhak": (tr("בית יצחק-שער חפר הוא יישוב בעמק חפר, עם בתים פרטיים וחצרות."), PRIV),
+"udim": (tr("אודים הוא מושב קטן בעמק חפר, ובו בעיקר בתים פרטיים וחצרות, ומבני משק לצדם."), PRIV),
+"kfar-netter": (tr("כפר נטר הוא מושב קטן בעמק חפר, עם בתים פרטיים, חצרות ושערים."), PRIV),
+"tel-yitzhak": (tr("תל יצחק הוא מושב בעמק חפר, קרוב לחוף, עם בתים פרטיים וחצרות."), SALT + " " + PRIV),
+"bnei-zion": (tr("בני ציון הוא מושב בעמק חפר עם בתים פרטיים וחצרות רחבות."), PRIV),
+"yakum": (tr("יקום הוא קיבוץ בשרון הדרומי שהתרחב גם לשכונות של בתים פרטיים, ויש בו מבני משק ועסקים."), PRIV),
+"moshavim": (tr("מושבי השרון – מושבים וקיבוצים קטנים עם בתים פרטיים, חצרות, שערים ומחסנים, לעיתים רחוקים מהכביש הראשי."), PRIV),
 }
 # Localités proches (texte unique par page ville + maillage interne ; 19 nov. 2026, audit SEO). Toutes dans la zone de Rafi.
 NEARBY = {
@@ -208,12 +223,20 @@ NEARBY = {
 "yakum": ["herzliya", "udim", "tel-yitzhak"],
 "moshavim": ["emek-hefer", "udim", "yakum", "michmoret", "kfar-vitkin"],
 }
+_CITIES_HE = list(CITIES)
+# Noms des localités en fr/en (« b » = « à Netanya » / « in Netanya ») ; hébreu inchangé
+CITY_B = {"moshavim": t("", "dans les moshavim du Sharon", "in the Sharon moshavim"), "emek-hefer": t("", "dans l'Emek Hefer", "in Emek Hefer")}
+if LANG != "he":
+    CITIES = [(s, tr(n), CITY_B.get(s) or t(b, f"à {tr(n)}", f"in {tr(n)}"), tr(h)) for s, n, b, h in CITIES]
 def nearby_html(slug):
     names = {c[0]: c[1] for c in CITIES}
-    links = [f'ל<a href="{s}.html">{names[s]}</a>' for s in NEARBY.get(slug, []) if s in names and s != slug]
+    pre = t("ל", "", "")
+    links = [f'{pre}<a href="{s}.html">{names[s]}</a>' for s in NEARBY.get(slug, []) if s in names and s != slug]
     if not links: return ""
-    txt = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " ו" + links[-1]
-    return f"<p>באותו אזור אני מגיע גם {txt} – באותה מהירות ובאותם מחירים.</p>"
+    txt = links[0] if len(links) == 1 else ", ".join(links[:-1]) + t(" ו", " et ", " and ") + links[-1]
+    return t(f"<p>באותו אזור אני מגיע גם {txt} – באותה מהירות ובאותם מחירים.</p>",
+             f"<p>Dans le même secteur, je viens aussi à {txt} – aussi vite et aux mêmes prix.</p>",
+             f"<p>In the same area I also come to {txt} – just as fast and at the same prices.</p>")
 # (slug, nom, image, phrase courte, ce qui est inclus, mots-clés secondaires pour la description)
 SERVICES = [
 ("door-opening","פריצת דלתות","door-opening","ננעלתם בחוץ? פותח את הדלת בלי לגרום נזק, ברוב המקרים.",
@@ -228,7 +251,9 @@ SERVICES = [
 ("security","שדרוג מיגון","security","בודק את הדלת והמנעולים וממליץ על פתרון – במחיר ברור.",
  ["שדרוג צילינדר ומנעולים","התקנת מנעול כספת / מנעול נוסף לפלדלת","מיגון לעסקים ולמחסנים"],"שדרוג מיגון לדלת"),
 ]
-FAQ = [
+if LANG != "he":
+    SERVICES = [(s, tr(n), im, tr(p), [tr(x) for x in items], tr(kw)) for s, n, im, p, items, kw in SERVICES]
+FAQ_HE = [
 ("תוך כמה זמן אתה מגיע?",f"אני עובד בקטנוע בכל אזור {REGION}, אז גם בפקקים אני מגיע בדרך כלל תוך כ-{ETA_MIN} דקות, מקיסריה ועד רמת השרון."),
 ("אדע כמה זה עולה לפני שמתחילים?","כן. אחרי שאני רואה את הדלת או המנעול אני אומר לכם מחיר ברור, ומתחילים לעבוד רק אחרי שאישרתם."),
 ("הדלת תיפגע בזמן הפריצה?","ברוב המקרים אפשר לפתוח בלי לגרום נזק לדלת. אם צריך להחליף את הצילינדר אחרי הפתיחה, אני מחליף אותו באותו ביקור."),
@@ -236,6 +261,23 @@ FAQ = [
 ("מה עושים אחרי פריצה לבית?","מומלץ להחליף צילינדר כמה שיותר מהר. אני מגיע, מחליף ויכול להמליץ על שדרוג מיגון לדלת."),
 ("אתה פותח גם רכבים או מטפל במפתחות לרכב?","לא. אני עובד רק על דלתות ומנעולים של בתים, דירות ועסקים – לא על רכבים ולא על מפתחות רכב."),   # 25 nov. : Rafi ne fait pas les voitures (demande « clé de voiture cassée »)
 ]
+FAQ_FR = [
+("En combien de temps arrivez-vous ?", f"Je me déplace en scooter dans tout le {REGION_L}, donc même dans les bouchons j'arrive en général en {ETA_MIN} minutes environ, {ZONE}."),
+("Est-ce que je connais le prix avant le début du travail ?", "Oui. Après avoir vu la porte ou la serrure, je vous donne un prix clair, et je ne commence qu'une fois que vous avez accepté."),
+("La porte sera-t-elle abîmée pendant l'ouverture ?", "Dans la plupart des cas, on peut ouvrir sans abîmer la porte. S'il faut changer le cylindre après l'ouverture, je le change pendant la même visite."),
+("Quand êtes-vous disponible ?", f"24 h/24 du dimanche au jeudi. Le vendredi de 09:00 jusqu'à 3 heures avant l'entrée du Shabbat (cette semaine jusqu'à {SHABBAT['fri_end']}), et le samedi soir à partir d'1 h 30 après la sortie du Shabbat (cette semaine dès {SHABBAT['sat_start']}) jusqu'à minuit."),
+("Que faire après un cambriolage ?", "Il est conseillé de changer le cylindre au plus vite. Je viens, je le remplace et je peux vous conseiller pour renforcer la sécurité de la porte."),
+("Ouvrez-vous aussi les voitures ou faites-vous des clés de voiture ?", "Non. Je travaille uniquement sur les portes et les serrures des maisons, appartements et commerces – pas sur les voitures ni les clés de voiture."),
+]
+FAQ_EN = [
+("How fast can you get here?", f"I ride a scooter all over the {REGION_L}, so even in traffic I usually arrive in about {ETA_MIN} minutes, {ZONE}."),
+("Will I know the price before you start?", "Yes. Once I see the door or the lock, I give you a clear price, and I only start after you agree."),
+("Will the door be damaged when you open it?", "In most cases the door can be opened without damage. If the cylinder needs replacing after opening, I replace it on the same visit."),
+("When are you available?", f"24 hours Sunday to Thursday. Friday from 09:00 until 3 hours before Shabbat begins (this week until {SHABBAT['fri_end']}), and Saturday night from 1.5 hours after Shabbat ends (this week from {SHABBAT['sat_start']}) until midnight."),
+("What should I do after a break-in?", "Replace the cylinder as soon as possible. I come, replace it and can advise you on upgrading your door security."),
+("Do you open cars or make car keys?", "No. I only work on doors and locks of houses, apartments and businesses – not on cars and not on car keys."),
+]
+FAQ = t(FAQ_HE, FAQ_FR, FAQ_EN)
 
 HERO_SVG = open(os.path.join(ROOT, "_build/hero.svg"), encoding="utf-8").read()
 
@@ -449,22 +491,25 @@ JS = ("<script>(function(){try{var H=" + json.dumps({str(k): v for k, v in HOURS
       "var p=f.formatToParts(new Date());var D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];"
       "var d=D.indexOf(p.find(function(x){return x.type==='weekday'}).value),h=(+p.find(function(x){return x.type==='hour'}).value%24)+(+p.find(function(x){return x.type==='minute'}).value)/60;"
       "var on=(H[d]||[]).some(function(s){return h>=s[0]&&h<s[1]});"
-      "document.querySelectorAll('.status').forEach(function(el){if(on){el.classList.add('on');el.querySelector('.t').textContent='זמין עכשיו – עונה מיד'}"
-      "else{el.classList.add('off');el.querySelector('.t').textContent='מחוץ לשעות – השאירו הודעה בוואטסאפ'}})}catch(e){}})();</script>")
+      "document.querySelectorAll('.status').forEach(function(el){if(on){el.classList.add('on');el.querySelector('.t').textContent=" + json.dumps(t('זמין עכשיו – עונה מיד', 'Disponible maintenant', 'Available now'), ensure_ascii=False) + "}"
+      "else{el.classList.add('off');el.querySelector('.t').textContent=" + json.dumps(t('מחוץ לשעות – השאירו הודעה בוואטסאפ', 'Hors horaires – écrivez sur WhatsApp', 'Outside hours – WhatsApp me'), ensure_ascii=False) + "}})}catch(e){}})();</script>")
 
 
-UI_JS = ("<div class=\"selbar\" id=\"selbar\" role=\"region\" aria-label=\"הבחירה שלי\"><button class=\"x\" id=\"selclr\" aria-label=\"ניקוי\">×</button>"
-  "<div class=\"si\"><b id=\"selc\"></b><span id=\"selt\"></span></div><a class=\"btn btn-wa\" id=\"selgo\" href=\"#\">" + WA_SVG + "שלחו בוואטסאפ</a></div>"
-  "<div class=\"lb\" id=\"lb\" role=\"dialog\" aria-modal=\"true\" aria-label=\"תמונה\"><button id=\"lbx\" aria-label=\"סגירה\">×</button><img id=\"lbi\" alt=\"\"><p id=\"lbp\"></p></div>"
+UI_JS = ("<div class=\"selbar\" id=\"selbar\" role=\"region\" aria-label=\"" + t("הבחירה שלי", "Ma sélection", "My selection") + "\"><button class=\"x\" id=\"selclr\" aria-label=\"" + t("ניקוי", "Effacer", "Clear") + "\">×</button>"
+  "<div class=\"si\"><b id=\"selc\"></b><span id=\"selt\"></span></div><a class=\"btn btn-wa\" id=\"selgo\" href=\"#\">" + WA_SVG + t("שלחו בוואטסאפ", "Envoyer sur WhatsApp", "Send on WhatsApp") + "</a></div>"
+  "<div class=\"lb\" id=\"lb\" role=\"dialog\" aria-modal=\"true\" aria-label=\"" + t("תמונה", "Photo", "Photo") + "\"><button id=\"lbx\" aria-label=\"" + t("סגירה", "Fermer", "Close") + "\">×</button><img id=\"lbi\" alt=\"\"><p id=\"lbp\"></p></div>"
   "<script>(function(){var W='" + f"https://wa.me/{WA_NUMBER}" + "',bar=document.getElementById('selbar');"
   "function upd(){var c=[].slice.call(document.querySelectorAll('.pick:checked'));if(!c.length){bar.classList.remove('show');return}"
   "var NT=" + json.dumps(NIGHT_TIERS) + ",hr=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',hour:'2-digit',hour12:false}).format(new Date())%24,ns=0;"
   "NT.forEach(function(t){if(hr>=t[0]&&hr<t[1])ns=t[2]});ns=Math.min(ns," + str(NIGHT_MAX) + ");"
   "var sum=0,fix=true,lines=c.map(function(x){var p=+x.dataset.p;if(p)sum+=p;else fix=false;return '• '+x.dataset.l+' ('+x.dataset.t+')'});"
-  "document.getElementById('selc').textContent=c.length+(c.length>1?' שירותים נבחרו':' שירות נבחר');"
-  "if(ns){lines.push('• תוספת לפי שעת הקריאה (+'+ns+' ₪)');sum+=ns}"
-  "document.getElementById('selt').textContent=sum?('לפי המחירון: '+(fix?'':'החל מ-')+sum+' ₪'+(ns?' (כולל תוספת שעה '+ns+' ₪)':'')):'';"
-  "var msg='שלום רפי, אני צריך:\\n'+lines.join('\\n')+'\\n\\nהכתובת שלי: ';"
+  "var L=" + json.dumps(t(["שירותים נבחרו", "שירות נבחר", "תוספת לפי שעת הקריאה", "לפי המחירון: ", "החל מ-", " (כולל תוספת שעה ", "שלום רפי, אני צריך:", "הכתובת שלי: "],
+                         ["services choisis", "service choisi", "Supplément selon l'heure de l'appel", "D'après la grille : ", "à partir de ", " (dont supplément horaire ", "Bonjour Rafi, j'ai besoin de :", "Mon adresse : "],
+                         ["services selected", "service selected", "Time-of-call surcharge", "Price list: ", "from ", " (incl. time surcharge ", "Hi Rafi, I need:", "My address: "]), ensure_ascii=False) + ";"
+  "document.getElementById('selc').textContent=c.length+' '+(c.length>1?L[0]:L[1]);"
+  "if(ns){lines.push('• '+L[2]+' (+'+ns+' ₪)');sum+=ns}"
+  "document.getElementById('selt').textContent=sum?(L[3]+(fix?'':L[4])+sum+' ₪'+(ns?L[5]+ns+' ₪)':'')):'';"
+  "var msg=L[6]+'\\n'+lines.join('\\n')+'\\n\\n'+L[7];"
   "document.getElementById('selgo').href=W+'?text='+encodeURIComponent(msg);bar.classList.add('show')}"
   "document.addEventListener('change',function(e){if(e.target.classList&&e.target.classList.contains('pick'))upd()});"
   "document.getElementById('selclr').onclick=function(){document.querySelectorAll('.pick:checked').forEach(function(x){x.checked=false});upd()};"
@@ -479,8 +524,11 @@ def img(name, alt, w, h, eager=False):
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="img/{name}.webp" alt="{alt}" width="{w}" height="{h}" {attrs}>'
 
-def url_of(slug):
-    return SITE_URL + "/" + ("" if slug == "index" else slug + ".html")
+def url_of(slug, lang=None):
+    lang = lang or LANG
+    if lang == "he":
+        return SITE_URL + "/" + ("" if slug == "index" else slug + ".html")
+    return SITE_URL + "/" + fname(slug, lang)
 
 # ------------------------------------------------------------------ données structurées
 BIZ_ID = SITE_URL + "/#business"
@@ -501,7 +549,7 @@ def business(area_names):
             "address":{"@type":"PostalAddress","addressRegion":REGION,"addressCountry":"IL"},
             "areaServed":[{"@type":"City","name":n} for n in area_names],
             "openingHoursSpecification":spec,
-            "priceRange":PRICE_RANGE,"sameAs":([REVIEW_URL.rsplit("/review",1)[0]] if REVIEW_URL else []) + ([MIDRAG_URL] if MIDRAG_URL else []),"contactPoint":{"@type":"ContactPoint","telephone":PHONE_INTL,"contactType":"customer service","availableLanguage":["he"]}}
+            "priceRange":PRICE_RANGE,"sameAs":([REVIEW_URL.rsplit("/review",1)[0]] if REVIEW_URL else []) + ([MIDRAG_URL] if MIDRAG_URL else []),"contactPoint":{"@type":"ContactPoint","telephone":PHONE_INTL,"contactType":"customer service","availableLanguage":["he","fr"]}}
 
 def ld(objs):
     return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":objs}, ensure_ascii=False) + '</script>'
@@ -530,12 +578,20 @@ def nav_menu(body):   # menu classique (☰) : renvoie aux sections de la page s
     h = lambda a: ("" if f'id="{a}"' in body else "index.html") + "#" + a
     sv = "".join(f'<li><a href="{s}.html"><img src="img/{im}.webp" alt="" width="44" height="44" loading="lazy">{n}</a></li>' for s, n, im, *_ in SERVICES)
     gd = "".join(f'<li><a href="{s}.html"><img src="img/{im}.webp" alt="" width="44" height="44" loading="lazy">{t}</a></li>' for s, t, im, *_ in GUIDES)
-    return (f'<details class="nav"><summary aria-label="תפריט"><i></i><i></i><i></i></summary><div class="navp">'
-            f'<a class="nbig" href="{h("prix")}">{ic("tag")}מחירים – כל השירותים</a>'
-            f'<a class="nbig" href="{h("faq")}">{ic("chat")}שאלות נפוצות ושעות</a>'
-            f'<a class="nbig" href="{h("areas")}">{ic("pin")}אזורי שירות</a>'
-            f'<a class="nbig" href="about.html">{ic("hand")}מי אני</a>'
-            f'<p>שירותים</p><ul>{sv}</ul><p>מדריכים</p><ul>{gd}</ul>{cta()}</div></details>')
+    return (f'<details class="nav"><summary aria-label="{t("תפריט", "Menu", "Menu")}"><i></i><i></i><i></i></summary><div class="navp">'
+            f'{lang_links("nlang")}'
+            f'<a class="nbig" href="{h("prix")}">{ic("tag")}{t("מחירים – כל השירותים", "Prix – tous les services", "Prices – all services")}</a>'
+            f'<a class="nbig" href="{h("faq")}">{ic("chat")}{t("שאלות נפוצות ושעות", "Questions fréquentes et horaires", "FAQ and hours")}</a>'
+            f'<a class="nbig" href="{h("areas")}">{ic("pin")}{t("אזורי שירות", "Zones desservies", "Service areas")}</a>'
+            f'<a class="nbig" href="about.html">{ic("hand")}{t("מי אני", "Qui suis-je", "About me")}</a>'
+            f'<p>{t("שירותים", "Services", "Services")}</p><ul>{sv}</ul><p>{t("מדריכים", "Guides", "Guides")}</p><ul>{gd}</ul>{cta()}</div></details>')
+
+# Sélecteur de langue (en-tête, menu, pied de page). Le lien pointe vers la MÊME page dans l'autre langue (remplacé par page()).
+LANG_NAMES = {"he": "עברית", "fr": "Français", "en": "English"}
+LANG_SHORT = {"he": "עב", "fr": "FR", "en": "EN"}
+def lang_links(cls):
+    return f'<p class="{cls}">' + "".join(
+        (f'<b>{LANG_NAMES[l]}</b>' if l == LANG else f'<a href="@@LANG_{l}@@" hreflang="{l}" lang="{l}">{LANG_NAMES[l]}</a>') for l in LANGS) + '</p>' 
 
 CSS += """
 .art img.aboutpic,.aboutpic{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:24px;margin:0 0 18px}
@@ -546,31 +602,55 @@ CSS += """
 .cb p{margin:0 0 10px}.cbr{display:flex;flex-wrap:wrap;gap:8px}.cbr[hidden],.cbok[hidden]{display:none}
 .cbr input{flex:1 1 150px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #D2D2D7;border-radius:12px;background:#fff;color:#1D1D1F}
 .cb .btn{flex:1 1 120px;justify-content:center}.cbok{color:#18A957;font-weight:600;margin:0}
+/* Langues (7 déc. 2026) : sélecteur dans l'en-tête, le menu et le pied de page ; mise en page gauche-droite pour fr/en */
+.lngs{display:flex;gap:4px;flex:none}.lng{display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 6px;border-radius:9px;background:#F5F5F7;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0}
+.nlang,.flang{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:15px}.nlang b,.flang b{color:var(--ink)}.nlang a,.flang a{color:var(--blue);text-decoration:none;font-weight:600}
+.flang{width:100%;margin:6px 0 0;font-size:13px}
+@media(max-width:380px){.logo{font-size:16px;gap:7px}.logo .mk,.logo .mk svg{width:32px;height:32px}.lng{min-width:30px;padding:0 4px}.hd .wrap{gap:6px}}
+[dir=ltr] .prows b.long{text-align:right}
+[dir=ltr] .gds .ic,[dir=ltr] .tile h3 .ic{transform:scaleX(-1)}
+[dir=ltr] .eta-badge .sc path{transform:none}
+[dir=ltr] .status{padding:8px 14px 8px 16px}
+@media(min-width:760px){[dir=ltr] .navp{left:auto;right:24px}}
 """
 CSS_V = __import__("hashlib").sha1(CSS.encode()).hexdigest()[:8]
 def page(slug, title, desc, body, graph, og_img="og-rafi"):   # og-rafi.jpg = carte 1200x630 (photo + nom + numéro), source _build/og/
     url = url_of(slug)
     gsc = f'<meta name="google-site-verification" content="{GSC_VERIFICATION}">' if GSC_VERIFICATION and slug == "index" else ""
-    return f'''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}"><meta name="theme-color" content="#1A56DB">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:locale" content="he_IL"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE_URL}/img/{og_img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="{NAME}"><meta name="twitter:card" content="summary_large_image">
+    alt_links = "".join(f'<link rel="alternate" hreflang="{l}" href="{url_of(slug, l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{url_of(slug, "he")}">'
+    hd_lang = "".join(f'<a class="lng" href="@@LANG_{l}@@" hreflang="{l}" lang="{l}" aria-label="{LANG_NAMES[l]}">{LANG_SHORT[l]}</a>' for l in LANGS if l != LANG)
+    font = t("rubik-hebrew", "rubik-latin", "rubik-latin")
+    html = f'''<!doctype html><html lang="{LANG}" dir="{t("rtl", "ltr", "ltr")}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">{alt_links}<meta name="theme-color" content="#1A56DB">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:locale" content="{t("he_IL", "fr_FR", "en_US")}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE_URL}/img/{og_img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="{BRAND}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/logo.png">
-<link rel="preload" href="fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/{font}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={CSS_V}">{gsc}{ld(graph)}</head><body>
-<header class="hd"><div class="wrap"><a class="logo" href="index.html"><span class="mk">{LOGO_SVG}</span><span>רפי <em>המנעולן</em></span></a><a class="pill" href="tel:{PHONE_INTL}">{ic("phone")}<span>{PHONE}</span></a>{nav_menu(body)}</div></header>
+<header class="hd"><div class="wrap"><a class="logo" href="index.html"><span class="mk">{LOGO_SVG}</span><span>{LOGO_TXT}</span></a><span class="lngs">{hd_lang}</span><a class="pill" href="tel:{PHONE_INTL}">{ic("phone")}<span>{PHONE}</span></a>{nav_menu(body)}</div></header>
 <main>{body}</main>
-<footer><div class="wrap"><span><b>{NAME}</b> · מנעולן בכל אזור {REGION}</span><span><a href="tel:{PHONE_INTL}">{PHONE}</a> · <a href="{WA}">וואטסאפ</a> · <a href="rafi-hamanulan.vcf" download>שמרו את המספר</a> · <a href="prices.html">מחירון</a> · <a href="about.html">אודות</a> · <a href="privacy.html">פרטיות</a></span></div></footer>
-<nav class="bar" aria-label="יצירת קשר"><a class="btn btn-call" href="tel:{PHONE_INTL}">{ic("phone")}התקשרו</a><a class="btn btn-wa" href="{WA_LINK}">{WA_SVG}וואטסאפ</a></nav>
+<footer><div class="wrap"><span><b>{BRAND}</b> · {t(f"מנעולן בכל אזור {REGION}", f"Serrurier dans tout le {REGION_L}", f"Locksmith across the {REGION_L}")}</span><span><a href="tel:{PHONE_INTL}">{PHONE}</a> · <a href="{WA}">{t("וואטסאפ", "WhatsApp", "WhatsApp")}</a> · <a href="rafi-hamanulan.vcf" download>{t("שמרו את המספר", "Enregistrer le numéro", "Save the number")}</a> · <a href="prices.html">{t("מחירון", "Tarifs", "Prices")}</a> · <a href="about.html">{t("אודות", "À propos", "About")}</a> · <a href="privacy.html">{t("פרטיות", "Confidentialité", "Privacy")}</a></span>{lang_links("flang")}</div></footer>
+<nav class="bar" aria-label="{t("יצירת קשר", "Contact", "Contact")}"><a class="btn btn-call" href="tel:{PHONE_INTL}">{ic("phone")}{t("התקשרו", "Appeler", "Call")}</a><a class="btn btn-wa" href="{WA_LINK}">{WA_SVG}{t("וואטסאפ", "WhatsApp", "WhatsApp")}</a></nav>
 {JS}{UI_JS}{gads_js()}{notify_js()}</body></html>'''
+    html = localize_links(html)
+    for l in LANGS:   # liens du sélecteur de langue -> même page dans l'autre langue
+        html = html.replace(f"@@LANG_{l}@@", fname(slug, l))
+    return html
+
+# En fr/en, les liens internes « x.html » pointent vers « x-fr.html » (même page traduite) ; images, css, vcf inchangés.
+import re as _re0
+def localize_links(html):
+    if LANG == "he":
+        return html
+    return _re0.sub(r'href="(index|[a-z0-9-]+)\.html(#[^"]*)?"', lambda m: f'href="{fname(m.group(1))}{m.group(2) or ""}"', html)
 
 def cta():
-    return f'<div class="cta"><a class="btn btn-call" href="tel:{PHONE_INTL}">{ic("phone")}התקשרו</a><a class="btn btn-wa" href="{WA_LINK}">{WA_SVG}וואטסאפ</a></div>'
+    return f'<div class="cta"><a class="btn btn-call" href="tel:{PHONE_INTL}">{ic("phone")}{t("התקשרו", "Appeler", "Call")}</a><a class="btn btn-wa" href="{WA_LINK}">{WA_SVG}{t("וואטסאפ", "WhatsApp", "WhatsApp")}</a></div>'
 
-def hero(h1, sub, photo="hero", alt="רפי המנעולן מחזיק מנעול רב-בריח", crumb=""):
+def hero(h1, sub, photo="hero", alt="", crumb=""):
     return f'''<section class="hero"><div class="wrap">
-<div class="hero-txt">{crumb}<span class="status"><span class="dot"></span><span class="t">זמין 24 שעות בימים א׳–ה׳</span></span><h1>{h1}</h1><p class="sub">{sub}</p>{cta()}</div>
-<div class="pro"><img src="img/rafi.webp" alt="רפי – המנעולן" width="480" height="480" fetchpriority="high"><div class="who"><b>רפי</b><small>מגיע אליכם בעצמו</small></div><div class="eta-badge">{ic("moped")}<div><b>~{ETA_MIN} דק׳</b><small>בקטנוע</small></div></div></div>
-<ul class="trust"><li>{ic("shekel")}<b>מחיר ברור</b><small>לפני העבודה</small></li><li>{ic("unlock")}<b>פתיחה בלי נזק</b><small>ברוב המקרים</small></li><li>{ic("hand")}<b>ישירות מול רפי</b><small>בלי מוקד</small></li></ul>
+<div class="hero-txt">{crumb}<span class="status"><span class="dot"></span><span class="t">{t("זמין 24 שעות בימים א׳–ה׳", "Disponible 24 h/24 du dimanche au jeudi", "Available 24/7 Sunday–Thursday")}</span></span><h1>{h1}</h1><p class="sub">{sub}</p>{cta()}</div>
+<div class="pro"><img src="img/rafi.webp" alt="{t("רפי – המנעולן", "Rafi, le serrurier", "Rafi, the locksmith")}" width="480" height="480" fetchpriority="high"><div class="who"><b>{t("רפי", "Rafi", "Rafi")}</b><small>{t("מגיע אליכם בעצמו", "vient chez vous en personne", "comes to you himself")}</small></div><div class="eta-badge">{ic("moped")}<div><b>~{ETA_MIN} {t("דק׳", "min", "min")}</b><small>{t("בקטנוע", "en scooter", "by scooter")}</small></div></div></div>
+<ul class="trust"><li>{ic("shekel")}<b>{t("מחיר ברור", "Prix clair", "Clear price")}</b><small>{t("לפני העבודה", "avant le travail", "before the job")}</small></li><li>{ic("unlock")}<b>{t("פתיחה בלי נזק", "Ouverture sans dégâts", "No-damage opening")}</b><small>{t("ברוב המקרים", "dans la plupart des cas", "in most cases")}</small></li><li>{ic("hand")}<b>{t("ישירות מול רפי", "Directement avec Rafi", "Straight to Rafi")}</b><small>{t("בלי מוקד", "sans standard", "no call center")}</small></li></ul>
 </div></section>'''
 
 # Galerie : photos réelles de Rafi (img/g1..g6.webp). Pour en ajouter : déposer gN.webp (600x600) et ajouter une ligne.
@@ -578,40 +658,46 @@ GALLERY = [("g1","מנעול רב-בריח בדלת פלדלת"),("g2","ידית
            ("g4","מנעול רב-בריח בדלת לבנה"),("g5","מנעול בדלת פנים"),("g6","מנעול בדלת זכוכית"),
            # Scooter de Rafi (photos du 23 nov., fond nettoyé, plaque masquée)
            ("scooter-rear","הקטנוע של רפי – מגיע מהר לכל מקום בשרון"),("scooter-side","הקטנוע של רפי, עם כל הציוד בארגז")]
+GALLERY = [(n, tr(a)) for n, a in GALLERY]
 def gallery_sec():
     g = "".join(f'<li>{img(n, a, 600, 600)}</li>' for n, a in GALLERY)
-    return f'<section class="sec"><div class="wrap"><h2>מהעבודה בשטח</h2><ul class="gal">{g}</ul></div></section>'
+    return f'<section class="sec"><div class="wrap"><h2>{t("מהעבודה בשטח", "Sur le terrain", "On the job")}</h2><ul class="gal">{g}</ul></div></section>'
 
 
-def area_sec(title="אזורי שירות", current=None):
-    chips = "".join(f'<li><a href="{s}.html">מנעולן {b}</a></li>' for s, n, b, _ in CITIES if s != current)
-    return f'<section class="sec" id="areas"><div class="wrap"><h2>{title}<small>מגיע אליכם – מקיסריה ועד רמת השרון.</small></h2><ul class="chips">{chips}</ul></div></section>'
+def area_sec(title=None, current=None):
+    title = title or t("אזורי שירות", "Zones desservies", "Service areas")
+    chips = "".join(f'<li><a href="{s}.html">{t(f"מנעולן {b}", f"Serrurier {b}", f"Locksmith {b}")}</a></li>' for s, n, b, _ in CITIES if s != current)
+    return f'<section class="sec" id="areas"><div class="wrap"><h2>{title}<small>{t("מגיע אליכם – מקיסריה ועד רמת השרון.", "Je viens chez vous, de Césarée à Ramat Hasharon.", "I come to you, from Caesarea to Ramat Hasharon.")}</small></h2><ul class="chips">{chips}</ul></div></section>'
 
 def faq_sec(faq):
     q = "".join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a, b in faq)
     hrs = "".join(f'<div><b>{d}</b><span>{h}</span></div>' for d, h in HOURS_DISPLAY)
-    return (f'<section class="sec alt" id="faq"><div class="wrap two"><div><h2>שאלות נפוצות</h2><div class="faq">{q}</div></div>'
-            f'<div><h2>שעות זמינות</h2><div class="hours">{hrs}</div><p class="note">{SHABBAT_RULE} בשבת סגור. מחוץ לשעות אפשר להשאיר הודעה בוואטסאפ.</p></div></div></section>')
+    return (f'<section class="sec alt" id="faq"><div class="wrap two"><div><h2>{t("שאלות נפוצות", "Questions fréquentes", "Frequently asked questions")}</h2><div class="faq">{q}</div></div>'
+            f'<div><h2>{t("שעות זמינות", "Horaires", "Hours")}</h2><div class="hours">{hrs}</div><p class="note">{SHABBAT_RULE} {t("בשבת סגור. מחוץ לשעות אפשר להשאיר הודעה בוואטסאפ.", "Fermé pendant le Shabbat. En dehors des horaires, vous pouvez laisser un message sur WhatsApp.", "Closed on Shabbat. Outside these hours you can leave a WhatsApp message.")}</p></div></div></section>')
 
-def band(h="ננעלתם בחוץ?", p="מתקשרים, ואני בדרך."):
-    rev = f'<p class="note"><a href="{REVIEW_URL}">עבדתי אצלכם? אשמח שתשאירו ביקורת בגוגל</a></p>' if REVIEW_URL else ""
-    mid = f'<p class="note"><a href="{MIDRAG_URL.replace("&", "&amp;")}" rel="noopener" target="_blank">ההמלצות עליי במדרג</a></p>' if MIDRAG_URL else ""
-    save = '<p class="note"><a href="rafi-hamanulan.vcf" download>שמרו את המספר באנשי הקשר – למקרה חירום</a></p>'
+def band(h=None, p=None):
+    h = h or t("ננעלתם בחוץ?", "Bloqué dehors ?", "Locked out?")
+    p = p or t("מתקשרים, ואני בדרך.", "Appelez, j'arrive.", "Call me and I'm on my way.")
+    rev = f'<p class="note"><a href="{REVIEW_URL}">{t("עבדתי אצלכם? אשמח שתשאירו ביקורת בגוגל", "J\'ai travaillé chez vous ? Laissez-moi un avis sur Google", "Did I work for you? I\'d love a Google review")}</a></p>' if REVIEW_URL else ""
+    mid = f'<p class="note"><a href="{MIDRAG_URL.replace("&", "&amp;")}" rel="noopener" target="_blank">{t("ההמלצות עליי במדרג", "Mes avis sur Midrag", "My reviews on Midrag")}</a></p>' if MIDRAG_URL else ""
+    save = f'<p class="note"><a href="rafi-hamanulan.vcf" download>{t("שמרו את המספר באנשי הקשר – למקרה חירום", "Enregistrez mon numéro dans vos contacts, en cas d\'urgence", "Save my number in your contacts, just in case")}</a></p>'
     return f'<section class="band"><div class="wrap"><h2>{h}</h2><p>{p}</p>{cta()}{callback_form()}{save}{mid}{rev}</div></section>'
 
 def callback_form():   # « רוצים שאחזור אליכם? » : envoi vers le Google Form de Rafi (iframe cachée), alerte ntfy SANS le numéro
     if not CALLBACK_FORM:
         return ""
     F = CALLBACK_FIELDS
-    return (f'<form class="cb" action="{CALLBACK_FORM}" method="POST" target="cbi"><p><b>רוצים שאחזור אליכם?</b> השאירו מספר ואחזור בהקדם.</p>'
-            f'<div class="cbr"><input type="tel" name="{F["phone"]}" placeholder="מספר טלפון" inputmode="tel" autocomplete="tel" required minlength="9" maxlength="16" aria-label="מספר טלפון">'
-            f'<input type="text" name="{F["name"]}" placeholder="שם (לא חובה)" autocomplete="given-name" maxlength="40" aria-label="שם">'
-            f'<input type="hidden" name="{F["page"]}" class="cbp"><button class="btn btn-call">חזרו אליי</button></div>'
-            '<p class="cbok" hidden>תודה! קיבלתי את המספר ואחזור אליכם בהקדם.</p></form>')
+    ph, nm = t("מספר טלפון", "Numéro de téléphone", "Phone number"), t("שם (לא חובה)", "Prénom (facultatif)", "Name (optional)")
+    return (f'<form class="cb" action="{CALLBACK_FORM}" method="POST" target="cbi"><p><b>{t("רוצים שאחזור אליכם?", "Vous voulez que je vous rappelle ?", "Want me to call you back?")}</b> {t("השאירו מספר ואחזור בהקדם.", "Laissez votre numéro, je vous rappelle vite.", "Leave your number and I'll call you back soon.")}</p>'
+            f'<div class="cbr"><input type="tel" name="{F["phone"]}" placeholder="{ph}" inputmode="tel" autocomplete="tel" required minlength="9" maxlength="16" aria-label="{ph}">'
+            f'<input type="text" name="{F["name"]}" placeholder="{nm}" autocomplete="given-name" maxlength="40" aria-label="{t("שם", "Prénom", "Name")}">'
+            f'<input type="hidden" name="{F["page"]}" class="cbp"><button class="btn btn-call">{t("חזרו אליי", "Rappelez-moi", "Call me back")}</button></div>'
+            f'<p class="cbok" hidden>{t("תודה! קיבלתי את המספר ואחזור אליכם בהקדם.", "Merci ! J\'ai bien reçu votre numéro, je vous rappelle vite.", "Thanks! I got your number and will call you back soon.")}</p></form>')
 
 def notify_js():   # alertes ntfy + gestion du formulaire de rappel
-    t = NTFY_TOPIC
-    return ("<iframe name=\"cbi\" title=\"שליחה\" hidden></iframe><script>(function(){"
+    topic = NTFY_TOPIC
+    lg = {"he": "", "fr": " · 🇫🇷 FRANÇAIS", "en": " · 🇬🇧 ENGLISH"}[LANG]   # Rafi sait dans quelle langue répondre
+    return ("<iframe name=\"cbi\" title=\"" + t("שליחה", "Envoi", "Sending") + "\" hidden></iframe><script>(function(){"
             # 26 nov. : origine du visiteur dans l'alerte (gclid = pub Google Ads ; référent google = recherche gratuite / Maps ; utm_source=gbp = lien de la fiche),
             # mémorisée pour la visite (sessionStorage 'rsrc'). Aucune donnée personnelle.
             "var S=(function(){var q=location.search,r=document.referrer||'',h=r.split('/')[2]||'';"
@@ -620,18 +706,18 @@ def notify_js():   # alertes ntfy + gestion du formulaire de rappel
             "try{var s0=sessionStorage.getItem('rsrc');if(s0)S=s0;else sessionStorage.setItem('rsrc',S)}catch(e){}"
             # 26 nov. : titre clair + 2 lignes (page, origine) ; priorité 5 = alarme insistante de l'appli ntfy (sonne même en silencieux si
             # « Conserver les notifications avec une priorité maximale » est activé et le volume d'alarme > 0).
-            + (f"function nt(m){{try{{fetch('https://ntfy.sh/{t}?priority=5&title='+encodeURIComponent(m),{{method:'POST',body:'Page : '+document.title.split('|')[0].split(' – ')[0].trim()+'\\nVenu par : '+S,keepalive:true,mode:'no-cors'}})}}catch(e){{}}}}" if t else "function nt(){}")
+            + (f"function nt(m){{try{{fetch('https://ntfy.sh/{topic}?priority=5&title='+encodeURIComponent(m),{{method:'POST',body:'Page : '+document.title.split('|')[0].split(' – ')[0].trim()+'\\nVenu par : '+S+'{lg}',keepalive:true,mode:'no-cors'}})}}catch(e){{}}}}" if topic else "function nt(){}")
             + "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';"
             "if(h.indexOf('tel:')===0)nt('📞 Client : clic sur « Appeler »');else if(h.indexOf('wa.me')>-1)nt('💬 Client : clic sur WhatsApp')});"
             "document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('cb'))return;"
-            "var ph=f.querySelector('input[type=tel]'),d=(ph.value||'').replace(/\\D/g,'');if(d.length<9||d.length>13){e.preventDefault();ph.focus();ph.setCustomValidity('מספר טלפון לא תקין');ph.reportValidity();setTimeout(function(){ph.setCustomValidity('')},2000);return}"
+            "var ph=f.querySelector('input[type=tel]'),d=(ph.value||'').replace(/\\D/g,'');if(d.length<9||d.length>13){e.preventDefault();ph.focus();ph.setCustomValidity(" + json.dumps(t('מספר טלפון לא תקין', 'Numéro de téléphone invalide', 'Invalid phone number'), ensure_ascii=False) + ");ph.reportValidity();setTimeout(function(){ph.setCustomValidity('')},2000);return}"
             "f.querySelector('.cbp').value=document.title.split('|')[0].trim()+' ('+location.pathname+')';"
             "nt('📝 Demande de rappel – numéro dans le mail Google Forms');try{gtag('event','callback_request')}catch(x){}"
             "setTimeout(function(){f.querySelector('.cbr').hidden=true;f.querySelector('.cbok').hidden=false},300)});"
             "})();</script>")
 
 def crumb_html(label):
-    return f'<p class="crumb"><a href="index.html">ראשי</a> / {label}</p>'
+    return f'<p class="crumb"><a href="index.html">{t("ראשי", "Accueil", "Home")}</a> / {label}</p>'
 
 
 # ------------------------------------------------------------------ guides (articles utiles, longue traîne SEO)
@@ -729,19 +815,29 @@ def he_date(iso):
     return f"{d} ב{HE_MONTHS[m-1]} {y}"
 
 # Illustrations dessinées pour chaque guide (sources _build/ill/*.svg, rendu : node _build/ill/render.js) au lieu des photos réutilisées
-GUIDES = [(sl, t, "ill-" + sl[len("guide-"):], d, sec) for sl, t, _im, d, sec in GUIDES]
+GUIDES = [(sl, ti, "ill-" + sl[len("guide-"):], d, sec) for sl, ti, _im, d, sec in GUIDES]
+if LANG != "he":
+    # illustration à légende traduite : public/img/ill-<guide>-fr.webp (node _build/ill/render_lang.js)
+    GUIDES = [(sl, tr(ti), f"{im}-{LANG}", tr(d), [(tr(h), [tr(x) for x in ps]) for h, ps in sec]) for sl, ti, im, d, sec in GUIDES]
+FR_MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]
+EN_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"]
+def loc_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return t(he_date(iso), f"{d} {FR_MONTHS[m-1]} {y}", f"{EN_MONTHS[m-1]} {d}, {y}")
 
 def guide_body(slug, title, im, desc, sections):
     secs = "".join(f'<h2>{h}</h2>' + ("<ul>" + "".join(f"<li>{p}</li>" for p in ps) + "</ul>" if len(ps) > 1 else f"<p>{ps[0]}</p>") for h, ps in sections)
     others = "".join(f'<li><a href="{s}.html">{t}</a></li>' for s, t, *_ in GUIDES if s != slug)
     svc = GUIDE_SERVICE.get(slug)
-    rel = (f'<p class="rel">השירות הקשור: <a href="{svc}.html">{next(n for s, n, *_ in SERVICES if s == svc)}</a> – מחירים, מה כולל השירות ושאלות נפוצות.</p>'
-           if svc else "")
-    return (f'<article class="sec"><div class="wrap art">{crumb_html("מדריכים")}<h1>{title}</h1>'
-            f'<p class="meta">מאת <a href="about.html">רפי המנעולן</a> · עודכן ב-<time datetime="{TODAY}">{he_date(TODAY)}</time></p><p class="intro">{desc}</p>'
+    sname = next((n for s, n, *_ in SERVICES if s == svc), "")
+    rel = (t(f'<p class="rel">השירות הקשור: <a href="{svc}.html">{sname}</a> – מחירים, מה כולל השירות ושאלות נפוצות.</p>',
+             f'<p class="rel">Service lié : <a href="{svc}.html">{sname}</a> – prix, ce qui est compris et questions fréquentes.</p>',
+             f'<p class="rel">Related service: <a href="{svc}.html">{sname}</a> – prices, what is included and FAQ.</p>') if svc else "")
+    return (f'<article class="sec"><div class="wrap art">{crumb_html(t("מדריכים", "Guides", "Guides"))}<h1>{title}</h1>'
+            f'<p class="meta">{t("מאת", "Par", "By")} <a href="about.html">{BRAND}</a> · {t("עודכן ב-", "mis à jour le ", "updated ")}<time datetime="{TODAY}">{loc_date(TODAY)}</time></p><p class="intro">{desc}</p>'
             f'{img(im, title, 800, 600, eager=True)}{secs}{rel}'
-            f'<div class="cta-box"><b>צריכים מנעולן עכשיו?</b>{cta()}</div>'
-            f'<h2>מדריכים נוספים</h2><ul class="links">{others}</ul></div></article>' + area_sec() + band())
+            f'<div class="cta-box"><b>{t("צריכים מנעולן עכשיו?", "Besoin d\'un serrurier maintenant ?", "Need a locksmith now?")}</b>{cta()}</div>'
+            f'<h2>{t("מדריכים נוספים", "Autres guides", "More guides")}</h2><ul class="links">{others}</ul></div></article>' + area_sec() + band())
 
 
 # ------------------------------------------------------------------ MÉTHODE DE PRIX (fournie par Raphaël le 7 nov. 2026)
@@ -806,9 +902,23 @@ def _sort_rows(rows):   # prix en ordre croissant à l'intérieur de chaque sous
         else: seg.append(r)
     return out + sorted(seg, key=_skey)
 PRICES = [(g[0], g[1], g[2], g[3], _sort_rows(g[4]), g[5]) for g in PRICES]
+def _tr_row(r):
+    if r[0] == "#":
+        return ("#", tr(r[1])) + ((tuple(tr(x) for x in r[2]),) if len(r) > 2 else ())
+    return (tr(r[0]),) + tuple(r[1:])
+SUB_HE = {}   # sous-titre traduit -> sous-titre hébreu (pour les pictogrammes)
+if LANG != "he":
+    for g in PRICES:
+        for r in g[4]:
+            if r[0] == "#": SUB_HE[tr(r[1])] = r[1]
+    PRICES = [(g[0], tr(g[1]), g[2], tr(g[3]), [_tr_row(r) for r in g[4]], g[5]) for g in PRICES]
 
-PRICE_NOTES = [f"תוספת לפי שעת הקריאה: {NIGHT_TXT}. בין 08:00 ל-20:00 – בלי תוספת. אותו דבר בכל ימות השבוע, כולל שישי ומוצאי שבת.", "כל השירותים זמינים גם לעסקים.",
-               "המחיר הסופי נאמר ומאושר לפני שמתחילים לעבוד."]
+PRICE_NOTES = t([f"תוספת לפי שעת הקריאה: {NIGHT_TXT}. בין 08:00 ל-20:00 – בלי תוספת. אותו דבר בכל ימות השבוע, כולל שישי ומוצאי שבת.", "כל השירותים זמינים גם לעסקים.",
+                 "המחיר הסופי נאמר ומאושר לפני שמתחילים לעבוד."],
+                [f"Supplément selon l'heure de l'appel : {NIGHT_TXT}. De 08:00 à 20:00 – sans supplément. Pareil tous les jours, vendredi et samedi soir compris.", "Tous les services sont aussi disponibles pour les entreprises.",
+                 "Le prix final est annoncé et accepté avant de commencer."],
+                [f"Time-of-call surcharge: {NIGHT_TXT}. 08:00 to 20:00 – no surcharge. Same every day, including Friday and Saturday night.", "All services are also available for businesses.",
+                 "The final price is stated and agreed before any work starts."])
 
 def price_txt(p, t): return t if t else f"{p} ₪"
 
@@ -818,9 +928,9 @@ def thumb(key, alt):
     return f'<i class="pth ph">{ic("key")}</i>'
 
 def _h2(h): return "00" if h == 24 else f"{h:02d}"
-NIGHT_BANNER = ('<div class="nightb"><div class="nt">🌙 <b>תוספת לילה</b> – מתווספת למחיר לפי שעת הקריאה</div><div class="nrow">'
+NIGHT_BANNER = ('<div class="nightb"><div class="nt">🌙 ' + t("<b>תוספת לילה</b> – מתווספת למחיר לפי שעת הקריאה", "<b>Supplément de nuit</b> – ajouté selon l'heure de l'appel", "<b>Night surcharge</b> – added depending on the time of the call") + '</div><div class="nrow">'
     + "".join(f'<span><bdi dir="ltr">{_hh(a)}–{_hh(b)}</bdi><b><bdi dir="ltr">+{v} ₪</bdi></b></span>' for a, b, v in NIGHT_TIERS)
-    + '</div><small>מ-08:00 עד 20:00 – בלי תוספת</small></div>')
+    + '</div><small>' + t("מ-08:00 עד 20:00 – בלי תוספת", "De 08:00 à 20:00 – sans supplément", "08:00 to 20:00 – no surcharge") + '</small></div>')
 
 def _from(rows):
     ps = [_pkey(r) for r in rows if r[0] != "#"]
@@ -833,28 +943,32 @@ SUB_ICONS = {"דלת טרוקה": "🚪", "פריצה + החלפת צילינד�
              "דלתות פנים – החלפה": "🚪", "דלתות פנים – פריצה + החלפה": "🔓", "שער כניסה חיצוני – החלפה": "🏠",
              "שער כניסה חיצוני – פריצה + החלפה": "🔓", "כספות": "🔒", "תיבות דואר": "📬"}
 def _tic(e): return f'<span class="tic" aria-hidden="true">{e}</span>' if e else ""
+def FROM_TXT(v): return t(f"החל מ-{v} ₪", f"à partir de {v} ₪", f"from {v} ₪")
 
 def acc_block(g, open_=False):   # une catégorie = un menu déroulant (photo + titre + « dès X ₪ »)
     gid, title, im, note, rows, _ = g
     def row(r):
         if r[0] == "#":
-            inc = f'<span class="incl">המחיר כולל: {" + ".join(f"<span>{x}</span>" for x in r[2])}</span>' if len(r) > 2 else ""
-            return f'<li class="psub">{_tic(SUB_ICONS.get(r[1]))}{r[1]}{inc}</li>'
-        l, p, t, th = r[:4]; was = r[4] if len(r) > 4 else None
+            inc = f'<span class="incl">{t("המחיר כולל:", "Le prix comprend :", "Price includes:")} {" + ".join(f"<span>{x}</span>" for x in r[2])}</span>' if len(r) > 2 else ""
+            return f'<li class="psub">{_tic(SUB_ICONS.get(SUB_HE.get(r[1], r[1])))}{r[1]}{inc}</li>'
+        l, p, tt, th = r[:4]; was = r[4] if len(r) > 4 else None
         old = f'<s>{was} ₪</s>' if was else ""
-        return (f'<li><label><input type="checkbox" class="pick" data-l="{title} – {l}" data-p="{p or ''}" data-t="{price_txt(p, t)}">'
-                f'{thumb(th, l)}<span>{l}</span><b{' class="long"' if t else ''}>{old}{price_txt(p, t)}</b></label></li>')
+        return (f'<li><label><input type="checkbox" class="pick" data-l="{title} – {l}" data-p="{p or ''}" data-t="{price_txt(p, tt)}">'
+                f'{thumb(th, l)}<span>{l}</span><b{' class="long"' if tt else ''}>{old}{price_txt(p, tt)}</b></label></li>')
     n = f'<p class="pnote">{note}</p>' if note else ""
     return (f'<details class="acc" id="p-{gid}"{" open" if open_ else ""}><summary><img src="img/{im}.webp" alt="{title}" width="64" height="64" loading="lazy" decoding="async">'
-            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></summary>'
-            f'<ul class="prows">{"".join(row(r) for r in rows)}</ul>{n}<button type="button" class="accx">סגירה ▲</button></details>')
+            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>{FROM_TXT(_from(rows))}</small></span><i aria-hidden="true"></i></summary>'
+            f'<ul class="prows">{"".join(row(r) for r in rows)}</ul>{n}<button type="button" class="accx">{t("סגירה ▲", "Fermer ▲", "Close ▲")}</button></details>')
 
 def acc_link(g):   # pages villes : même carte que le menu fermé, mais renvoie au מחירון (évite 34 copies du même texte)
     gid, title, im, _, rows, _ = g
     return (f'<a class="acc" href="prices.html#p-{gid}"><span class="accl"><img src="img/{im}.webp" alt="{title}" width="64" height="64" loading="lazy" decoding="async">'
-            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></span></a>')
+            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>{FROM_TXT(_from(rows))}</small></span><i aria-hidden="true"></i></span></a>')
 
-def prices_all(title="השירותים והמחירים", small="לוחצים על שירות כדי לראות את כל המחירים, מסמנים ושולחים לי בוואטסאפ.", open_ids=(), h="h2", alt=False, link=False):
+PICK_TXT = t("לוחצים על שירות כדי לראות את כל המחירים, מסמנים ושולחים לי בוואטסאפ.", "Touchez un service pour voir tous les prix, cochez et envoyez-moi sur WhatsApp.", "Tap a service to see all prices, tick what you need and send it to me on WhatsApp.")
+def prices_all(title=None, small=None, open_ids=(), h="h2", alt=False, link=False):
+    title = title or t("השירותים והמחירים", "Services et prix", "Services and prices")
+    small = small or PICK_TXT
     notes = "".join(f"<li>{x}</li>" for x in PRICE_NOTES[1:])
     return (f'<section class="sec{" alt" if alt else ""}" id="prix"><div class="wrap"><{h} class="sh">{title}<small>{small}</small></{h}>{NIGHT_BANNER}'
             f'<div class="accs">{"".join(acc_link(g) if link else acc_block(g, g[0] in open_ids) for g in PRICES)}</div><ul class="pnotes">{notes}</ul></div></section>')
@@ -862,122 +976,208 @@ def prices_all(title="השירותים והמחירים", small="לוחצים ע
 def more_sec():   # liens internes (SEO) vers les pages de service et les guides, avec vignettes
     sv = "".join(f'<li><a href="{s}.html"><img src="img/{im}.webp" alt="" width="120" height="90" loading="lazy" decoding="async"><span>{n}</span></a></li>' for s, n, im, *_ in SERVICES)
     gd = "".join(f'<li><a href="{s}.html"><img src="img/{im}.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><span>{t}</span>{ic("arrow")}</a></li>' for s, t, im, *_ in GUIDES)
-    return (f'<section class="sec" id="info"><div class="wrap"><h2>שירותים<small>כל מה שצריך לדעת על כל שירות.</small></h2><ul class="svc">{sv}</ul>'
-            f'<h2 style="margin-top:40px">מדריכים קצרים<small>מה עושים כשזה קורה.</small></h2><ul class="gds">{gd}</ul></div></section>')
+    return (f'<section class="sec" id="info"><div class="wrap"><h2>{t("שירותים", "Services", "Services")}<small>{t("כל מה שצריך לדעת על כל שירות.", "Tout ce qu\'il faut savoir sur chaque service.", "Everything you need to know about each service.")}</small></h2><ul class="svc">{sv}</ul>'
+            f'<h2 style="margin-top:40px">{t("מדריכים קצרים", "Petits guides", "Short guides")}<small>{t("מה עושים כשזה קורה.", "Que faire quand ça arrive.", "What to do when it happens.")}</small></h2><ul class="gds">{gd}</ul></div></section>')
 
 # ------------------------------------------------------------------ génération
 ALL = [n for _, n, _, _ in CITIES]
+CITIES_HE = _CITIES_HE   # données hébraïques d'origine (règles de grammaire)
 pages = []  # (slug, html)
 
 # Accueil
-home_faq = FAQ + [("לאילו אזורים אתה מגיע?", ", ".join(c[1] for c in CITIES if c[0] != "moshavim") + " והמושבים שבדרך.")]
-body = (hero("מנעולן קרוב אליכם", f"פריצת דלתות, צילינדרים, מנעולים וכספות בכל אזור {REGION}. אצלכם תוך כ-{ETA_MIN} דקות.")
+_area_list = ", ".join(c[1] for c in CITIES if c[0] != "moshavim")
+home_faq = FAQ + [t(("לאילו אזורים אתה מגיע?", _area_list + " והמושבים שבדרך."),
+                    ("Dans quelles villes intervenez-vous ?", _area_list + ", et les moshavim sur la route."),
+                    ("Which areas do you cover?", _area_list + ", and the moshavim along the way."))]
+body = (hero(t("מנעולן קרוב אליכם", "Un serrurier près de chez vous", "A locksmith near you"),
+             t(f"פריצת דלתות, צילינדרים, מנעולים וכספות בכל אזור {REGION}. אצלכם תוך כ-{ETA_MIN} דקות.",
+               f"Ouverture de portes, cylindres, serrures et coffres-forts dans tout le {REGION_L}. Chez vous en {ETA_MIN} minutes environ.",
+               f"Door opening, cylinders, locks and safes across the {REGION_L}. At your door in about {ETA_MIN} minutes."))
         + prices_all() + gallery_sec()
-        + '<section class="sec"><div class="wrap aboutmini"><img src="img/rafi.webp" alt="רפי המנעולן" width="480" height="480" class="aboutpic" loading="lazy" decoding="async">'
-          '<div><h2>מי אני</h2><p>כ-15 שנות ניסיון – 10 שנים בישראל ו-5 בצרפת. לא יוצא מלקוח לפני שהכול חוזר לעבוד, ונותן אחריות על העבודה.</p>'
-          '<a href="about.html">עוד עליי ›</a></div></div></section>'
+        + f'<section class="sec"><div class="wrap aboutmini"><img src="img/rafi.webp" alt="{BRAND}" width="480" height="480" class="aboutpic" loading="lazy" decoding="async">'
+          + t('<div><h2>מי אני</h2><p>כ-15 שנות ניסיון – 10 שנים בישראל ו-5 בצרפת. לא יוצא מלקוח לפני שהכול חוזר לעבוד, ונותן אחריות על העבודה.</p><a href="about.html">עוד עליי ›</a></div>',
+              '<div><h2>Qui suis-je</h2><p>Environ 15 ans d\'expérience – 10 ans en Israël et 5 en France. Je ne pars jamais de chez un client avant que tout remarche, et je garantis mon travail.</p><a href="about.html">En savoir plus ›</a></div>',
+              '<div><h2>About me</h2><p>About 15 years of experience – 10 years in Israel and 5 in France. I never leave a customer until everything works again, and I guarantee my work.</p><a href="about.html">More about me ›</a></div>')
+          + '</div></section>'
         + faq_sec(home_faq) + area_sec() + more_sec() + band())
 pages.append(("index", page("index",
-    f"מנעולן בשרון – כפר סבא, רעננה, נתניה, הרצליה | {NAME} – {PHONE}",
-    f"מנעולן {REGION_B}, מקיסריה ועד רמת השרון: פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות. הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה. {PHONE}",
-    body, [business(ALL), {"@type":"WebSite","@id":SITE_URL+"/#website","url":SITE_URL+"/","name":NAME,"inLanguage":"he"}, faq_ld(home_faq)])))
+    t(f"מנעולן בשרון – כפר סבא, רעננה, נתניה, הרצליה | {NAME} – {PHONE}",
+      f"Serrurier dans le Sharon – Netanya, Raanana, Kfar Saba, Herzliya | {BRAND} – {PHONE}",
+      f"Locksmith in the Sharon – Netanya, Raanana, Kfar Saba, Herzliya | {BRAND} – {PHONE}"),
+    t(f"מנעולן {REGION_B}, מקיסריה ועד רמת השרון: פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות. הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה. {PHONE}",
+      _fit160(f"Serrurier dans le Sharon, de Césarée à Ramat Hasharon : ouverture de porte, cylindre, mécanisme, coffre-fort. En scooter en ~{ETA_MIN} min, prix clair. Je parle français.",
+              f"Serrurier dans le Sharon : ouverture de porte, cylindre, mécanisme, coffre-fort. En scooter en ~{ETA_MIN} min, prix clair avant le travail."),
+      _fit160(f"Locksmith in the Sharon, Caesarea to Ramat Hasharon: door opening, cylinder and lock replacement, safes. By scooter in ~{ETA_MIN} min, clear price first. {PHONE}",
+              f"Locksmith in the Sharon: door opening, cylinder and lock replacement, safes. By scooter in ~{ETA_MIN} min, clear price before the job.")),
+    body, [business(ALL), {"@type":"WebSite","@id":SITE_URL+"/#website","url":SITE_URL+"/","name":NAME,"inLanguage":LANG}, faq_ld(home_faq)])))
 
 # Pages villes
 for s, n, b, hood in CITIES:
-    faq = [(f"תוך כמה זמן מגיע מנעולן {b}?", f"בדרך כלל תוך כ-{ETA_MIN} דקות. אני מגיע בקטנוע, כך שגם בשעות העומס אני מגיע ל{n} מהר."),
-           (f"לאילו אזורים {b} אתה מגיע?", f"{hood}."),
-           (f"מה כדאי לדעת על מנעולים {b}?", CITY_TEXT[s][1])] + FAQ[1:]
-    intro = (f"צריכים מנעולן {b}? רפי המנעולן מגיע בקטנוע לכל מקום {b}" + ("." if hood.startswith("כל") else f": {hood}.") + " "
-             f"פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות – לבית ולעסק, עם מחיר ברור לפני העבודה.")
-    body = (hero(f"מנעולן {b}", f"פורץ דלתות ומנעולים {b}. אצלכם תוך כ-{ETA_MIN} דקות.", crumb=crumb_html(f"מנעולן {b}"))
-            + f'<section class="sec"><div class="wrap"><h2>מנעולן {b}</h2><p>{CITY_TEXT[s][0]} {intro}</p>{nearby_html(s)}</div></section>'
-            + prices_all(f"שירותי מנעולן {b}", "לוחצים על שירות כדי לראות את כל המחירים, מסמנים ושולחים לי בוואטסאפ.", link=True)
-            + faq_sec(faq) + area_sec("עוד אזורים", current=s) + band())
+    LOC = t(f"מנעולן {b}", f"Serrurier {b}", f"Locksmith {b}")
+    hood_he = next(c[3] for c in CITIES_HE if c[0] == s)
+    faq = t([(f"תוך כמה זמן מגיע מנעולן {b}?", f"בדרך כלל תוך כ-{ETA_MIN} דקות. אני מגיע בקטנוע, כך שגם בשעות העומס אני מגיע ל{n} מהר."),
+             (f"לאילו אזורים {b} אתה מגיע?", f"{hood}."),
+             (f"מה כדאי לדעת על מנעולים {b}?", CITY_TEXT[s][1])],
+            [(f"En combien de temps arrive un serrurier {b} ?", f"En général en {ETA_MIN} minutes environ. Je me déplace en scooter, donc même aux heures de pointe j'arrive vite {b}."),
+             (f"Quels quartiers couvrez-vous {b} ?", f"{hood}."),
+             (f"Ce qu'il faut savoir sur les serrures {b} ?", CITY_TEXT[s][1])],
+            [(f"How fast does a locksmith arrive {b}?", f"Usually in about {ETA_MIN} minutes. I ride a scooter, so even at rush hour I get there fast."),
+             (f"Which neighborhoods {b} do you cover?", f"{hood}."),
+             (f"What should I know about locks {b}?", CITY_TEXT[s][1])]) + FAQ[1:]
+    intro = t(f"צריכים מנעולן {b}? רפי המנעולן מגיע בקטנוע לכל מקום {b}" + ("." if hood.startswith("כל") else f": {hood}.") + " "
+              f"פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות – לבית ולעסק, עם מחיר ברור לפני העבודה.",
+              f"Besoin d'un serrurier {b} ? Rafi vient en scooter partout {b}" + ("." if hood_he.startswith("כל") else f" : {hood}.") + " "
+              f"Ouverture de portes, remplacement de cylindre et de mécanisme, ouverture de coffres-forts – pour la maison et les commerces, avec un prix clair avant le travail.",
+              f"Need a locksmith {b}? Rafi comes by scooter anywhere {b}" + ("." if hood_he.startswith("כל") else f": {hood}.") + " "
+              f"Door opening, cylinder and lock mechanism replacement, safe opening – for homes and businesses, with a clear price before the job.")
+    body = (hero(LOC, t(f"פורץ דלתות ומנעולים {b}. אצלכם תוך כ-{ETA_MIN} דקות.", f"Ouverture de portes et de serrures {b}. Chez vous en {ETA_MIN} minutes environ.", f"Doors and locks opened {b}. At your door in about {ETA_MIN} minutes."), crumb=crumb_html(LOC))
+            + f'<section class="sec"><div class="wrap"><h2>{LOC}</h2><p>{CITY_TEXT[s][0]} {intro}</p>{nearby_html(s)}</div></section>'
+            + prices_all(t(f"שירותי מנעולן {b}", f"Services de serrurerie {b}", f"Locksmith services {b}"), PICK_TXT, link=True)
+            + faq_sec(faq) + area_sec(t("עוד אזורים", "Autres zones", "Other areas"), current=s) + band())
     pages.append((s, page(s,
-        f"מנעולן {b} – הגעה תוך כ-{ETA_MIN} דק׳ | {NAME}",
-        f"מנעולן {b}: פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות. {NAME} מגיע בקטנוע תוך כ-{ETA_MIN} דקות. מחיר ברור לפני העבודה. {PHONE}",
-        body, [business([n]), crumbs_ld([("ראשי", SITE_URL+"/"), (f"מנעולן {b}", url_of(s))]), faq_ld(faq)])))
+        t(f"מנעולן {b} – הגעה תוך כ-{ETA_MIN} דק׳ | {NAME}", f"Serrurier {b} – sur place en ~{ETA_MIN} min | {BRAND}", f"Locksmith {b} – there in ~{ETA_MIN} min | {BRAND}"),
+        t(f"מנעולן {b}: פריצת דלתות, החלפת צילינדר, החלפת מנגנונים ופתיחת כספות. {NAME} מגיע בקטנוע תוך כ-{ETA_MIN} דקות. מחיר ברור לפני העבודה. {PHONE}",
+          _fit160(f"Serrurier {b} : ouverture de porte, cylindre, mécanisme, coffre-fort. Rafi vient en scooter en ~{ETA_MIN} min. Prix clair, on parle français. {PHONE}",
+                  f"Serrurier {b} : ouverture de porte, cylindre, mécanisme, coffre-fort. En scooter en ~{ETA_MIN} min, prix clair avant le travail."),
+          _fit160(f"Locksmith {b}: door opening, cylinder and lock replacement, safes. Rafi comes by scooter in ~{ETA_MIN} min. Clear price before the job. {PHONE}",
+                  f"Locksmith {b}: door opening, cylinder and lock replacement, safes. By scooter in ~{ETA_MIN} min, clear price first.")),
+        body, [business([n]), crumbs_ld([(t("ראשי", "Accueil", "Home"), url_of("index")), (LOC, url_of(s))]), faq_ld(faq)])))
 
 # Pages services
-for s, n, im, t, items, kw in SERVICES:
+for s, n, im, tx, items, kw in SERVICES:
     inc = "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in items)
     faq = FAQ[1:3] + FAQ[:1] + FAQ[3:]
-    body = (hero(f"{n} – מגיע אליכם", f"{t} אצלכם תוך כ-{ETA_MIN} דקות.", photo=im, alt=n, crumb=crumb_html(n))
-            + prices_all("מחירים", "סמנו מה אתם צריכים ושלחו לי בוואטסאפ. שאר השירותים – באותו עמוד, למטה.", [g[0] for g in PRICES if s in g[5]][:1])
-            + f'<section class="sec alt"><div class="wrap"><h2>מה כולל השירות<small>{kw} – המחיר נקבע ומאושר מראש.</small></h2><ul class="incl">{inc}</ul></div></section>'
+    body = (hero(t(f"{n} – מגיע אליכם", f"{n} – je viens chez vous", f"{n} – I come to you"),
+                 t(f"{tx} אצלכם תוך כ-{ETA_MIN} דקות.", f"{tx} Chez vous en {ETA_MIN} minutes environ.", f"{tx} At your door in about {ETA_MIN} minutes."), photo=im, alt=n, crumb=crumb_html(n))
+            + prices_all(t("מחירים", "Prix", "Prices"), t("סמנו מה אתם צריכים ושלחו לי בוואטסאפ. שאר השירותים – באותו עמוד, למטה.", "Cochez ce dont vous avez besoin et envoyez-le-moi sur WhatsApp. Les autres services sont plus bas sur la page.", "Tick what you need and send it to me on WhatsApp. The other services are further down the page."), [g[0] for g in PRICES if s in g[5]][:1])
+            + f'<section class="sec alt"><div class="wrap"><h2>{t("מה כולל השירות", "Ce que comprend le service", "What the service includes")}<small>{kw} – {t("המחיר נקבע ומאושר מראש.", "le prix est fixé et accepté à l\'avance.", "the price is set and agreed in advance.")}</small></h2><ul class="incl">{inc}</ul></div></section>'
             + faq_sec(faq) + area_sec() + more_sec() + band())
-    svc = {"@type":"Service","name":n,"serviceType":n,"provider":{"@id":BIZ_ID},"areaServed":[{"@type":"City","name":c} for c in ALL],"description":t}
+    svc = {"@type":"Service","name":n,"serviceType":n,"provider":{"@id":BIZ_ID},"areaServed":[{"@type":"City","name":c} for c in ALL],"description":tx}
     pages.append((s, page(s,
-        f"{n} בשרון – כפר סבא, רעננה, נתניה, הרצליה | {NAME}",
-        _fit160(f"{n} בכל אזור {REGION}, מקיסריה ועד רמת השרון – {t} {kw}. הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה.",
-                f"{n} {REGION_B}, מקיסריה ועד רמת השרון – {t} הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה.",
-                f"{n} {REGION_B} – {t} הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה."),
-        body, [business(ALL), svc, crumbs_ld([("ראשי", SITE_URL+"/"), (n, url_of(s))]), faq_ld(faq)])))
+        t(f"{n} בשרון – כפר סבא, רעננה, נתניה, הרצליה | {NAME}", f"{n} dans le Sharon – Netanya, Raanana, Kfar Saba, Herzliya | {BRAND}", f"{n} in the Sharon – Netanya, Raanana, Kfar Saba, Herzliya | {BRAND}"),
+        t(_fit160(f"{n} בכל אזור {REGION}, מקיסריה ועד רמת השרון – {tx} {kw}. הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה.",
+                  f"{n} {REGION_B}, מקיסריה ועד רמת השרון – {tx} הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה.",
+                  f"{n} {REGION_B} – {tx} הגעה בקטנוע תוך כ-{ETA_MIN} דקות, מחיר ברור לפני העבודה."),
+          _fit160(f"{n} dans le Sharon, de Césarée à Ramat Hasharon – {tx} En scooter en ~{ETA_MIN} min, prix clair avant le travail.",
+                  f"{n} dans le Sharon – {tx} En scooter en ~{ETA_MIN} min, prix clair avant le travail.",
+                  f"{n} dans le Sharon – {tx}"),
+          _fit160(f"{n} in the Sharon, Caesarea to Ramat Hasharon – {tx} By scooter in ~{ETA_MIN} min, clear price before the job.",
+                  f"{n} in the Sharon – {tx} By scooter in ~{ETA_MIN} min, clear price before the job.",
+                  f"{n} in the Sharon – {tx}")),
+        body, [business(ALL), svc, crumbs_ld([(t("ראשי", "Accueil", "Home"), url_of("index")), (n, url_of(s))]), faq_ld(faq)])))
 
 for slug, title, im, desc, sections in GUIDES:
-    art = {"@type":"Article","headline":title,"description":desc,"inLanguage":"he","image":f"{SITE_URL}/img/{im}.webp",
-           "author":{"@type":"Person","@id":SITE_URL+"/#rafi","name":"רפי","url":SITE_URL+"/about.html","worksFor":{"@id":BIZ_ID}},"publisher":{"@id":BIZ_ID},
+    art = {"@type":"Article","headline":title,"description":desc,"inLanguage":LANG,"image":f"{SITE_URL}/img/{im}.webp",
+           "author":{"@type":"Person","@id":SITE_URL+"/#rafi","name":t("רפי", "Rafi", "Rafi"),"url":SITE_URL+"/about.html","worksFor":{"@id":BIZ_ID}},"publisher":{"@id":BIZ_ID},
            "mainEntityOfPage":url_of(slug),"datePublished":GUIDES_PUBLISHED,"dateModified":TODAY}
-    pages.append((slug, page(slug, f"{title} | {NAME}", desc, guide_body(slug, title, im, desc, sections),
-        [business(ALL), art, crumbs_ld([("ראשי", SITE_URL+"/"), (title, url_of(slug))])])))
+    pages.append((slug, page(slug, f"{title} | {BRAND}", desc, guide_body(slug, title, im, desc, sections),
+        [business(ALL), art, crumbs_ld([(t("ראשי", "Accueil", "Home"), url_of("index")), (title, url_of(slug))])])))
 
-with open(f"{OUT}/style.css", "w") as f: f.write(CSS)
+if LANG == "he":
+    with open(f"{OUT}/style.css", "w") as f: f.write(CSS)
 for slug, html in pages:
-    with open(f"{OUT}/{slug}.html", "w") as f: f.write(html)
+    with open(f"{OUT}/{fname(slug)}", "w") as f: f.write(html)
 
-NIGHT_CARD = ('<div class="pcard solo" style="margin-top:24px"><div class="pbody"><h2>תוספת לפי שעת הקריאה</h2><ul class="prows">'
-    + '<li><label><span>08:00–20:00</span><b>בלי תוספת</b></label></li>'
+NIGHT_CARD = ('<div class="pcard solo" style="margin-top:24px"><div class="pbody"><h2>' + t("תוספת לפי שעת הקריאה", "Supplément selon l'heure de l'appel", "Time-of-call surcharge") + '</h2><ul class="prows">'
+    + '<li><label><span>08:00–20:00</span><b>' + t("בלי תוספת", "sans supplément", "no surcharge") + '</b></label></li>'
     + "".join(f'<li><label><span>{_hh(a)}–{_hh(b)}</span><b>+{v} ₪</b></label></li>' for a, b, v in NIGHT_TIERS)
-    + f'</ul><p class="pnote">התוספת לא עולה על {NIGHT_MAX} ₪, והיא זהה בכל ימות השבוע – כולל שישי ומוצאי שבת. כשבוחרים שירותים, היא מחושבת אוטומטית לפי השעה.</p></div></div>')
+    + '</ul><p class="pnote">' + t(f"התוספת לא עולה על {NIGHT_MAX} ₪, והיא זהה בכל ימות השבוע – כולל שישי ומוצאי שבת. כשבוחרים שירותים, היא מחושבת אוטומטית לפי השעה.",
+                                   f"Le supplément ne dépasse jamais {NIGHT_MAX} ₪ et il est le même tous les jours, vendredi et samedi soir compris. Quand vous cochez des services, il est calculé automatiquement selon l'heure.",
+                                   f"The surcharge never exceeds {NIGHT_MAX} ₪ and is the same every day, including Friday and Saturday night. When you tick services, it is calculated automatically from the time.") + '</p></div></div>')
 # Page Mehiron (prix fournis par Raphaël)
 offers = [{"@type":"Offer","priceCurrency":"ILS","price":p,"itemOffered":{"@type":"Service","name":f"{g[1]} – {l}"}}
           for g in PRICES for r in g[4] if r[0] != "#" and r[1] for l, p in [r[:2]]]
-PRICES_BODY = (hero("מחירון מנעולן", "מחירים ברורים, כולל חלקים והתקנה. המחיר הסופי נאמר לפני העבודה.", photo="p-cyl", alt="צילינדרים", crumb=crumb_html("מחירון"))
-    + prices_all("כל המחירים", "לוחצים על שירות כדי לפתוח.") + f'<section class="sec" style="padding-top:0"><div class="wrap">{NIGHT_CARD}</div></section>' + area_sec() + band())
-pages.append(("prices", page("prices", f"מחירון מנעולן – פריצת דלת, החלפת צילינדר, כספות | {NAME}",
-    "מחירון רפי המנעולן: פתיחת דלת טרוקה 250 ₪, פריצה + החלפת צילינדר מ-630 ₪ (כולל פריצה, צילינדר חדש והתקנה), החלפת צילינדר מ-330 ₪, כספות ומנגנונים. כולל חלקים והתקנה.",
-    PRICES_BODY, [business(ALL), {"@type":"OfferCatalog","name":"מחירון","provider":{"@id":BIZ_ID},"itemListElement":offers},
-                  crumbs_ld([("ראשי", SITE_URL+"/"), ("מחירון", url_of("prices"))])])))
-with open(f"{OUT}/prices.html", "w") as f: f.write(pages[-1][1])
+_PL = t("מחירון", "Tarifs", "Prices")
+PRICES_BODY = (hero(t("מחירון מנעולן", "Tarifs du serrurier", "Locksmith prices"), t("מחירים ברורים, כולל חלקים והתקנה. המחיר הסופי נאמר לפני העבודה.", "Des prix clairs, pièces et pose comprises. Le prix final est annoncé avant le travail.", "Clear prices, parts and installation included. The final price is stated before the job."), photo="p-cyl", alt=t("צילינדרים", "Cylindres", "Cylinders"), crumb=crumb_html(_PL))
+    + prices_all(t("כל המחירים", "Tous les prix", "All prices"), t("לוחצים על שירות כדי לפתוח.", "Touchez un service pour l'ouvrir.", "Tap a service to open it.")) + f'<section class="sec" style="padding-top:0"><div class="wrap">{NIGHT_CARD}</div></section>' + area_sec() + band())
+_latch = next(r[1] for g in PRICES for r in g[4] if r[0] != "#" and r[3] == "t-latch")      # prix pris dans PRICES (pas de chiffre en dur)
+_perc = min(r[1] for g in PRICES if g[0] == "fp" for r in g[4] if r[0] != "#" and r[3] != "t-latch")
+_cyl = _from(next(g[4] for g in PRICES if g[0] == "cyl"))
+pages.append(("prices", page("prices", t(f"מחירון מנעולן – פריצת דלת, החלפת צילינדר, כספות | {NAME}", f"Tarifs serrurier – ouverture de porte, cylindre, coffre-fort | {BRAND}", f"Locksmith prices – door opening, cylinder, safes | {BRAND}"),
+    t(f"מחירון רפי המנעולן: פתיחת דלת טרוקה {_latch} ₪, פריצה + החלפת צילינדר מ-{_perc} ₪ (כולל פריצה, צילינדר חדש והתקנה), החלפת צילינדר מ-{_cyl} ₪, כספות ומנגנונים. כולל חלקים והתקנה.",
+      f"Tarifs de Rafi : porte claquée {_latch} ₪, ouverture + nouveau cylindre dès {_perc} ₪ (ouverture, cylindre et pose compris), changement de cylindre dès {_cyl} ₪, coffres et mécanismes.",
+      f"Rafi's prices: slammed door {_latch} ₪, break-in + new cylinder from {_perc} ₪ (opening, cylinder and installation included), cylinder replacement from {_cyl} ₪, safes and mechanisms."),
+    PRICES_BODY, [business(ALL), {"@type":"OfferCatalog","name":_PL,"provider":{"@id":BIZ_ID},"itemListElement":offers},
+                  crumbs_ld([(t("ראשי", "Accueil", "Home"), url_of("index")), (_PL, url_of("prices"))])])))
+with open(f"{OUT}/{fname('prices')}", "w") as f: f.write(pages[-1][1])
 
 # Politique de confidentialité (le site utilise la balise Google Ads quand GADS_ID est renseigné)
-PRIVACY = f"""<section class="sec"><div class="wrap art"><h1>מדיניות פרטיות</h1>
+PRIVACY_HE = f"""<section class="sec"><div class="wrap art"><h1>מדיניות פרטיות</h1>
 <p>האתר שייך ל{NAME}. הפרט האישי היחיד שנאסף דרך האתר הוא מספר הטלפון (ושם, אם בחרתם לכתוב) שאתם משאירים בטופס "רוצים שאחזור אליכם?" – והוא משמש רק כדי לחזור אליכם. הטופס נשמר בחשבון Google של רפי (Google Forms) ולא מועבר לאף אחד אחר.</p>
 <h2>התראות</h2><p>כשלוחצים על "התקשרו", "וואטסאפ" או שולחים את הטופס, רפי מקבל התראה בטלפון דרך שירות ntfy, עם שם העמוד ומקור הביקור (למשל מודעה בגוגל) בלבד – בלי מספר טלפון ובלי פרט מזהה.</p>
 <h2>עוגיות ומדידה</h2><p>כדי לדעת אילו מודעות מביאות פניות, האתר משתמש בתג של Google Ads, ולמדידת כמות המבקרים – ב-Google Analytics. שניהם עשויים לשמור עוגיות בדפדפן ולספור ביקורים ולחיצות על כפתורי ההתקשרות והוואטסאפ, בלי לקבל את מספר הטלפון שלכם. Google מעבדת את המידע לפי מדיניות הפרטיות שלה: <a href="https://policies.google.com/privacy?hl=iw">policies.google.com/privacy</a>.</p>
 <p>אפשר לחסום או למחוק עוגיות בהגדרות הדפדפן, והאתר ימשיך לעבוד כרגיל.</p>
 <h2>יצירת קשר</h2><p>לכל שאלה על פרטיות: <a href="tel:{PHONE_INTL}">{PHONE}</a> או בוואטסאפ.</p></div></section>"""
-pages.append(("privacy", page("privacy", f"מדיניות פרטיות | {NAME}", f"מדיניות הפרטיות והעוגיות של אתר {NAME}.", PRIVACY, [business(ALL)])))
-with open(f"{OUT}/privacy.html", "w") as f: f.write(pages[-1][1])
+PRIVACY_FR = f"""<section class="sec"><div class="wrap art"><h1>Confidentialité</h1>
+<p>Ce site appartient à {BRAND}. La seule donnée personnelle recueillie par le site est le numéro de téléphone (et le prénom, si vous l'indiquez) laissé dans le formulaire « Vous voulez que je vous rappelle ? » – il sert uniquement à vous rappeler. Le formulaire est enregistré dans le compte Google de Rafi (Google Forms) et n'est transmis à personne d'autre.</p>
+<h2>Alertes</h2><p>Quand vous touchez « Appeler », « WhatsApp » ou envoyez le formulaire, Rafi reçoit une alerte sur son téléphone par le service ntfy, avec seulement le nom de la page et l'origine de la visite (par exemple une annonce Google) – sans numéro de téléphone ni donnée qui vous identifie.</p>
+<h2>Cookies et mesure d'audience</h2><p>Pour savoir quelles annonces amènent des demandes, le site utilise la balise Google Ads, et Google Analytics pour compter les visiteurs. Les deux peuvent déposer des cookies et compter les visites et les clics sur les boutons d'appel et WhatsApp, sans recevoir votre numéro de téléphone. Google traite ces données selon sa politique de confidentialité : <a href="https://policies.google.com/privacy?hl=fr">policies.google.com/privacy</a>.</p>
+<p>Vous pouvez bloquer ou effacer les cookies dans les réglages de votre navigateur : le site continue de fonctionner normalement.</p>
+<h2>Contact</h2><p>Pour toute question sur la confidentialité : <a href="tel:{PHONE_INTL}">{PHONE}</a> ou sur WhatsApp.</p></div></section>"""
+PRIVACY_EN = f"""<section class="sec"><div class="wrap art"><h1>Privacy policy</h1>
+<p>This website belongs to {BRAND}. The only personal data collected through the site is the phone number (and name, if you choose to enter it) that you leave in the "Want me to call you back?" form – it is used only to call you back. The form is stored in Rafi's Google account (Google Forms) and is not shared with anyone else.</p>
+<h2>Alerts</h2><p>When you tap "Call", "WhatsApp" or send the form, Rafi gets an alert on his phone through the ntfy service, with only the page name and where the visit came from (for example a Google ad) – no phone number and nothing that identifies you.</p>
+<h2>Cookies and analytics</h2><p>To know which ads bring in requests, the site uses the Google Ads tag, and Google Analytics to count visitors. Both may store cookies and count visits and taps on the call and WhatsApp buttons, without receiving your phone number. Google processes this data under its privacy policy: <a href="https://policies.google.com/privacy?hl=en">policies.google.com/privacy</a>.</p>
+<p>You can block or delete cookies in your browser settings and the site will keep working normally.</p>
+<h2>Contact</h2><p>For any privacy question: <a href="tel:{PHONE_INTL}">{PHONE}</a> or on WhatsApp.</p></div></section>"""
+PRIVACY = t(PRIVACY_HE, PRIVACY_FR, PRIVACY_EN)
+pages.append(("privacy", page("privacy", t(f"מדיניות פרטיות | {NAME}", f"Confidentialité | {BRAND}", f"Privacy policy | {BRAND}"),
+    t(f"מדיניות הפרטיות והעוגיות של אתר {NAME}.", f"Politique de confidentialité et de cookies du site {BRAND}.", f"Privacy and cookie policy of the {BRAND} website."), PRIVACY, [business(ALL)])))
+with open(f"{OUT}/{fname('privacy')}", "w") as f: f.write(pages[-1][1])
 
 # Page « אודות » (texte validé par Rafi le 23 nov. 2026 : 10 ans en Israël + 5 ans à l'étranger dont la France, tout le Sharon,
 # rapide, ne part jamais avant que tout soit rétabli, garantie sur le travail). Ne pas ajouter d'agrément ni de durée de garantie non confirmés.
-ABOUT_INTRO = "מנעולן עם כ-15 שנות ניסיון: 10 שנים בישראל ו-5 שנים בחו״ל, בעיקר בצרפת."
-ABOUT_P = [f"אני עובד בכל אזור {REGION}, מקיסריה ועד רמת השרון, ומגיע בקטנוע – כך שגם בשעות העומס אני אצלכם מהר, בדרך כלל תוך כ-{ETA_MIN} דקות.",
+ABOUT_INTRO_HE = "מנעולן עם כ-15 שנות ניסיון: 10 שנים בישראל ו-5 שנים בחו״ל, בעיקר בצרפת."
+ABOUT_P_HE = [f"אני עובד בכל אזור {REGION}, מקיסריה ועד רמת השרון, ומגיע בקטנוע – כך שגם בשעות העומס אני אצלכם מהר, בדרך כלל תוך כ-{ETA_MIN} דקות.",
            "העיקרון שלי פשוט: אני לא יוצא מבית של לקוח לפני שהכול חוזר לעבוד כמו שצריך – הדלת נפתחת ונסגרת, המנעול נועל, והמפתחות בידיים שלכם.",
            "המחיר נאמר מראש, לפני שמתחילים, ואני נותן אחריות על העבודה שלי.",
            "כשאתם מתקשרים, אתם מדברים איתי ישירות – לא עם מוקד. אני מדבר עברית וצרפתית."]
-ABOUT_POINTS = ["כ-15 שנות ניסיון, בישראל ובצרפת", "לא עוזב לפני שהכול תקין", "אחריות על העבודה", "מחיר ברור לפני העבודה", "ישירות מול רפי, בלי מוקד"]
+ABOUT_INTRO = t(ABOUT_INTRO_HE, "Serrurier avec environ 15 ans d'expérience : 10 ans en Israël et 5 ans à l'étranger, surtout en France.",
+                "A locksmith with about 15 years of experience: 10 years in Israel and 5 years abroad, mostly in France.")
+ABOUT_P = t(ABOUT_P_HE,
+    [f"Je travaille dans tout le {REGION_L}, de Césarée à Ramat Hasharon, et je me déplace en scooter : même aux heures de pointe, j'arrive vite, en général en {ETA_MIN} minutes environ.",
+     "Mon principe est simple : je ne quitte jamais un client avant que tout remarche comme il faut – la porte s'ouvre et se ferme, la serrure verrouille, et les clés sont entre vos mains.",
+     "Le prix est annoncé à l'avance, avant de commencer, et je garantis mon travail.",
+     "Quand vous appelez, vous me parlez directement – pas à un standard. Je parle hébreu et français."],
+    [f"I work all over the {REGION_L}, from Caesarea to Ramat Hasharon, and I ride a scooter – so even at rush hour I get to you fast, usually in about {ETA_MIN} minutes.",
+     "My rule is simple: I never leave a customer's home until everything works properly again – the door opens and closes, the lock locks, and the keys are in your hands.",
+     "The price is stated up front, before I start, and I guarantee my work.",
+     "When you call, you talk to me directly – not to a call center. I speak Hebrew and French."])
+ABOUT_POINTS = t(["כ-15 שנות ניסיון, בישראל ובצרפת", "לא עוזב לפני שהכול תקין", "אחריות על העבודה", "מחיר ברור לפני העבודה", "ישירות מול רפי, בלי מוקד"],
+                 ["Environ 15 ans d'expérience, en Israël et en France", "Je ne pars pas avant que tout fonctionne", "Travail garanti", "Prix clair avant le travail", "Directement avec Rafi, sans standard"],
+                 ["About 15 years of experience, in Israel and France", "I don't leave until everything works", "Work guaranteed", "Clear price before the job", "Straight to Rafi, no call center"])
 RAFI_ID = SITE_URL + "/#rafi"
-ABOUT_BODY = (f'<section class="sec"><div class="wrap art">{crumb_html("אודות")}<h1>נעים להכיר, אני רפי</h1><p class="intro">{ABOUT_INTRO}</p>'
-    '<img src="img/rafi.webp" alt="רפי המנעולן" width="480" height="480" class="aboutpic" fetchpriority="high">'
+_AB = t("אודות", "À propos", "About")
+ABOUT_BODY = (f'<section class="sec"><div class="wrap art">{crumb_html(_AB)}<h1>{t("נעים להכיר, אני רפי", "Enchanté, je suis Rafi", "Nice to meet you, I'm Rafi")}</h1><p class="intro">{ABOUT_INTRO}</p>'
+    f'<img src="img/rafi.webp" alt="{BRAND}" width="480" height="480" class="aboutpic" fetchpriority="high">'
     + "".join(f"<p>{p}</p>" for p in ABOUT_P)
     + '<ul class="incl">' + "".join(f'<li>{ic("check")}<span>{x}</span></li>' for x in ABOUT_POINTS) + '</ul>'
-    + '<p lang="fr" dir="ltr" class="fr">Je parle aussi français : n’hésitez pas à m’appeler ou à m’écrire en français.</p>'
-    + f'<div class="cta-box"><b>צריכים מנעולן?</b>{cta()}</div></div></section>' + area_sec() + band())
-_rafi = {"@type":"Person","@id":RAFI_ID,"name":"רפי","jobTitle":"מנעולן","image":SITE_URL+"/img/rafi.webp","url":url_of("about"),
+    + t('<p lang="fr" dir="ltr" class="fr">Je parle aussi français : n’hésitez pas à m’appeler ou à m’écrire en français.</p>', "", "")
+    + f'<div class="cta-box"><b>{t("צריכים מנעולן?", "Besoin d\'un serrurier ?", "Need a locksmith?")}</b>{cta()}</div></div></section>' + area_sec() + band())
+_rafi = {"@type":"Person","@id":RAFI_ID,"name":t("רפי", "Rafi", "Rafi"),"jobTitle":t("מנעולן", "Serrurier", "Locksmith"),"image":SITE_URL+"/img/rafi.webp","url":url_of("about"),
          "knowsLanguage":["he","fr"],"worksFor":{"@id":BIZ_ID},"description":ABOUT_INTRO + " " + ABOUT_P[1]}
-pages.append(("about", page("about", f"אודות – רפי המנעולן, כ-15 שנות ניסיון | {NAME}",
-    f"נעים להכיר, אני רפי: מנעולן עם כ-15 שנות ניסיון בישראל ובצרפת, בכל אזור {REGION}. לא יוצא לפני שהכול תקין, ונותן אחריות על העבודה.",
+pages.append(("about", page("about", t(f"אודות – רפי המנעולן, כ-15 שנות ניסיון | {NAME}", f"À propos – Rafi, serrurier depuis environ 15 ans | {BRAND}", f"About – Rafi, a locksmith with about 15 years of experience | {BRAND}"),
+    t(f"נעים להכיר, אני רפי: מנעולן עם כ-15 שנות ניסיון בישראל ובצרפת, בכל אזור {REGION}. לא יוצא לפני שהכול תקין, ונותן אחריות על העבודה.",
+      f"Enchanté, je suis Rafi : serrurier depuis environ 15 ans en Israël et en France, dans tout le {REGION_L}. Je ne pars pas avant que tout fonctionne, et je garantis mon travail.",
+      f"Nice to meet you, I'm Rafi: a locksmith with about 15 years of experience in Israel and France, across the {REGION_L}. I don't leave until everything works, and I guarantee my work."),
     ABOUT_BODY, [business(ALL), _rafi, {"@type":"AboutPage","url":url_of("about"),"mainEntity":{"@id":RAFI_ID}},
-                 crumbs_ld([("ראשי", SITE_URL+"/"), ("אודות", url_of("about"))])])))
-with open(f"{OUT}/about.html", "w") as f: f.write(pages[-1][1])
+                 crumbs_ld([(t("ראשי", "Accueil", "Home"), url_of("index")), (_AB, url_of("about"))])])))
+with open(f"{OUT}/{fname('about')}", "w") as f: f.write(pages[-1][1])
 
 # 404
-with open(f"{OUT}/404.html", "w") as f:
-    f.write(page("404", f"הדף לא נמצא | {NAME}", "הדף לא נמצא.",
-                 f'<section class="band"><div class="wrap"><h1>הדף לא נמצא</h1><p>אבל אני כן כאן. <a href="index.html">לדף הראשי</a></p>{cta()}</div></section>',
+with open(f"{OUT}/{fname('404')}", "w") as f:
+    f.write(page("404", t(f"הדף לא נמצא | {NAME}", f"Page introuvable | {BRAND}", f"Page not found | {BRAND}"), t("הדף לא נמצא.", "Page introuvable.", "Page not found."),
+                 f'<section class="band"><div class="wrap"><h1>{t("הדף לא נמצא", "Page introuvable", "Page not found")}</h1><p>{t("אבל אני כן כאן.", "Mais moi, je suis bien là.", "But I am still here.")} <a href="index.html">{t("לדף הראשי", "Retour à l\'accueil", "Back to the home page")}</a></p>{cta()}</div></section>',
                  [business(ALL)]).replace('<link rel="canonical" href="' + url_of("404") + '">', '<meta name="robots" content="noindex">'))
+
+if MISSING:   # donnée hébraïque sans traduction : le build fr/en échoue (voir _build/i18n.py) et ne laisse aucune page à moitié traduite
+    import glob as _g
+    for _f in _g.glob(f"{OUT}/*-{LANG}.html") + [f"{OUT}/{LANG}.html"]:
+        if os.path.exists(_f): os.remove(_f)
+    sys.exit(f"[{LANG}] {len(MISSING)} texte(s) sans traduction dans _build/i18n_{LANG}.json :\n" + "\n".join(json.dumps(m, ensure_ascii=False) for m in MISSING))
+if LANG != "he":
+    print(f"[{LANG}] {len(pages)} pages générées")
+    sys.exit(0)
 
 with open(f"{OUT}/favicon.svg", "w") as f:
     f.write(LOGO_SVG.replace(' aria-hidden="true"', ""))
@@ -987,10 +1187,11 @@ with open(f"{OUT}/rafi-hamanulan.vcf", "w", encoding="utf-8") as f:
             + "TEL;TYPE=CELL,VOICE:" + PHONE_INTL + "\r\nURL:" + SITE_URL + "/\r\nNOTE:מנעולן – פריצת דלתות, צילינדרים, מנעולים וכספות\r\nEND:VCARD\r\n")
 with open(f"{OUT}/{INDEXNOW_KEY}.txt", "w") as f: f.write(INDEXNOW_KEY)
 
-urls = [url_of(s) for s, _ in pages]
+# Sitemap : chaque page dans les 3 langues, avec ses équivalents (hreflang) – mêmes pages dans chaque langue
+def _alts(slug): return "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url_of(slug, l)}"/>' for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{url_of(slug, "he")}"/>'
 with open(f"{OUT}/sitemap.xml", "w") as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + "".join(f"<url><loc>{url_of(s, l)}</loc><lastmod>{TODAY}</lastmod>{_alts(s)}</url>\n" for l in LANGS for s, _ in pages) + "</urlset>\n")
 # llms.txt : fiche en texte simple pour les assistants IA (standard llmstxt.org) — mêmes réglages que le site
 _llms = [f"# {NAME}", "", f"> מנעולן עצמאי בכל אזור {REGION}, מקיסריה ועד רמת השרון. מגיע בקטנוע, בדרך כלל תוך כ-{ETA_MIN} דקות. מחיר ברור לפני העבודה.", "",
          f"- טלפון: {PHONE} ({PHONE_INTL})", f"- וואטסאפ: {WA}", f"- אתר: {SITE_URL}/",
@@ -1004,13 +1205,18 @@ for g in PRICES:
         if r[0] == "#": _sub = r[1]; continue
         _llms.append(f"- {(_sub + ' – ') if _sub else ''}{r[0]}: {price_txt(r[1], r[2])}")
 _llms += ["", "## אזורי שירות", ", ".join(c[1] for c in CITIES), "", "## דפים"]
-_llms += [f"- [מחירון]({url_of('prices')})"] + [f"- [{n}]({url_of(sl)})" for sl, n, *_ in SERVICES] + [f"- [{t}]({url_of(sl)})" for sl, t, *_ in GUIDES]
+_llms += [f"- [מחירון]({url_of('prices')})"] + [f"- [{n}]({url_of(sl)})" for sl, n, *_ in SERVICES] + [f"- [{ti}]({url_of(sl)})" for sl, ti, *_ in GUIDES]
+_llms += ["", "## Other languages", f"- Français : {url_of('index', 'fr')} (Rafi parle français)", f"- English: {url_of('index', 'en')}"]
 with open(f"{OUT}/llms.txt", "w", encoding="utf-8") as f: f.write("\n".join(_llms) + "\n")
 
 with open(f"{OUT}/robots.txt", "w") as f:
     # Content-Signal (contentsignals.org) : autorise moteurs de recherche, réponses IA et entraînement (le but est d'être trouvé partout)
     f.write(f"User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 print(f"{len(pages)} pages générées dans {OUT} (SITE_URL={SITE_URL})")
+# Versions française et anglaise : même script relancé avec SITE_LANG (une seule source de vérité)
+import subprocess
+for _l in LANGS[1:]:
+    subprocess.run([sys.executable, os.path.abspath(__file__)], env={**os.environ, "SITE_LANG": _l, "PYTHONIOENCODING": "utf-8"}, check=True)
 
 if LEGACY_ROOT_COPY:
     import shutil
