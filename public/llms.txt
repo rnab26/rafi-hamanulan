@@ -67,3 +67,7 @@
 - [הדלת נטרקה והמפתח בפנים – מה עושים?](https://rafihamanulan.co.il/guide-keys-inside.html)
 - [מנעול רב-בריח תקוע – למה זה קורה ומה עושים](https://rafihamanulan.co.il/guide-stuck-lock.html)
 - [שכחתם את הקוד של הכספת – מה אפשר לעשות](https://rafihamanulan.co.il/guide-safe-code.html)
+
+## Other languages
+- Français : https://rafihamanulan.co.il/fr.html (Rafi parle français)
+- English: https://rafihamanulan.co.il/en.html

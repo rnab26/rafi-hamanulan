@@ -27,6 +27,17 @@ def check_local():
         if n != "404.html" and f'href="{SITE}/' not in t: problems.append(f"{n}: canonical ne pointe pas vers {SITE}")
         for k, why in FORBIDDEN.items():
             if k in t: problems.append(f"{n}: texte interdit « {k} » ({why})")
+        # Versions fr/en (7 déc. 2026) : aucune trace d'hébreu dans le texte visible (hors nom « עברית » du sélecteur de langue),
+        # pas de « réparation » (Rafi ne répare pas), équivalents hreflang présents sur chaque page.
+        lang = "fr" if re.search(r"(^|-)fr\.html$", n) else "en" if re.search(r"(^|-)en\.html$", n) else "he"
+        if f'<html lang="{lang}"' not in t: problems.append(f"{n}: attribut lang attendu « {lang} »")
+        if n != "404.html" and not n.startswith("404") and t.count('rel="alternate" hreflang=') != 4: problems.append(f"{n}: liens hreflang manquants")
+        if lang != "he":
+            vis = re.sub(r"<script.*?</script>|<[^>]+>", " ", re.sub(r'<p class="[nf]lang">.*?</p>', "", t, flags=re.S), flags=re.S).replace("עברית", "").replace("עב", "")
+            heb = re.findall(r"[\u0590-\u05FF][^<>]{0,30}", vis)
+            if heb: problems.append(f"{n}: hébreu dans la version {lang} : {heb[:3]}")
+            for w in (["répar", "dépann"] if lang == "fr" else ["repair"]):
+                if re.search(w, vis, re.I): problems.append(f"{n}: « {w}… » (Rafi ne répare pas, il remplace)")
     if "rafihamanulan.co.il" in open(os.path.join(PUB, "sitemap.xml")).read() and "rafihamanulan.co.il" not in SITE:
         problems.append("sitemap pointe vers un domaine non relié")
 
