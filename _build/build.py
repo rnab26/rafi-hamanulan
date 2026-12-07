@@ -373,7 +373,7 @@ a.acc{display:block;color:inherit;text-decoration:none;background:#fff}a.acc .ac
 .prows{list-style:none;margin:0;padding:0}.prows li{border-bottom:1px dashed var(--line)}.prows label{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}.prows li span{flex:1}
 .pick{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid #B8C4D4;border-radius:7px;flex:none;display:grid;place-items:center;margin:0;background:#fff}
 .pick:checked{background:var(--wa);border-color:var(--wa)}.pick:checked::after{content:"✓";color:#fff;font-weight:700;font-size:15px}
-.prows li.psub{border:0;margin:18px 0 6px;padding:10px 14px;font-weight:700;font-size:16px;color:#fff;background:var(--blue);border-radius:12px}.psub .incl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:500}.psub .incl span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;white-space:nowrap}.prows li.psub:first-child{margin-top:4px}
+.prows li.psub{border:0;margin:18px 0 6px;padding:10px 14px;font-weight:700;font-size:16px;color:#fff;background:var(--blue);border-radius:12px}.tic{margin-inline-end:7px;font-weight:400}.psub .incl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:500}.psub .incl span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;white-space:nowrap}.prows li.psub:first-child{margin-top:4px}
 .prows b s{display:block;color:#DC2626;font-weight:500;font-size:.8em;text-align:center;text-decoration-thickness:2px}.prows b:has(s){text-align:center;color:var(--green)}
 .prows li:has(.pick:checked){background:#F0FAF3;border-radius:10px}
 .pick:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -823,25 +823,33 @@ def _from(rows):
     ps = [_pkey(r) for r in rows if r[0] != "#"]
     return min(ps) if ps else 0
 
+# 7 déc. 2026 (Rafi : « mettre des logos sur les titres ») : pictogramme devant chaque titre de catégorie et chaque
+# bandeau bleu. Ajouté à l'affichage seulement : les libellés (WhatsApp, llms.txt, JSON-LD) restent sans émoji.
+GROUP_ICONS = {"fp": "🔓", "cyl": "🔑", "mech": "⚙️", "int": "🚪", "safe": "🔒"}
+SUB_ICONS = {"דלת טרוקה": "🚪", "פריצה + החלפת צילינדר בפלדלת": "🔓", "צילינדרים איכותיים": "🔑", "צילינדרים ברמת אבטחה גבוהה": "🛡️",
+             "דלתות פנים – החלפה": "🚪", "דלתות פנים – פריצה + החלפה": "🔓", "שער כניסה חיצוני – החלפה": "🏠",
+             "שער כניסה חיצוני – פריצה + החלפה": "🔓", "כספות": "🔒", "תיבות דואר": "📬"}
+def _tic(e): return f'<span class="tic" aria-hidden="true">{e}</span>' if e else ""
+
 def acc_block(g, open_=False):   # une catégorie = un menu déroulant (photo + titre + « dès X ₪ »)
     gid, title, im, note, rows, _ = g
     def row(r):
         if r[0] == "#":
             inc = f'<span class="incl">המחיר כולל: {" + ".join(f"<span>{x}</span>" for x in r[2])}</span>' if len(r) > 2 else ""
-            return f'<li class="psub">{r[1]}{inc}</li>'
+            return f'<li class="psub">{_tic(SUB_ICONS.get(r[1]))}{r[1]}{inc}</li>'
         l, p, t, th = r[:4]; was = r[4] if len(r) > 4 else None
         old = f'<s>{was} ₪</s>' if was else ""
         return (f'<li><label><input type="checkbox" class="pick" data-l="{title} – {l}" data-p="{p or ''}" data-t="{price_txt(p, t)}">'
                 f'{thumb(th, l)}<span>{l}</span><b{' class="long"' if t else ''}>{old}{price_txt(p, t)}</b></label></li>')
     n = f'<p class="pnote">{note}</p>' if note else ""
     return (f'<details class="acc" id="p-{gid}"{" open" if open_ else ""}><summary><img src="img/{im}.webp" alt="{title}" width="64" height="64" loading="lazy" decoding="async">'
-            f'<span><b>{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></summary>'
+            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></summary>'
             f'<ul class="prows">{"".join(row(r) for r in rows)}</ul>{n}<button type="button" class="accx">סגירה ▲</button></details>')
 
 def acc_link(g):   # pages villes : même carte que le menu fermé, mais renvoie au מחירון (évite 34 copies du même texte)
     gid, title, im, _, rows, _ = g
     return (f'<a class="acc" href="prices.html#p-{gid}"><span class="accl"><img src="img/{im}.webp" alt="{title}" width="64" height="64" loading="lazy" decoding="async">'
-            f'<span><b>{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></span></a>')
+            f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>החל מ-{_from(rows)} ₪</small></span><i aria-hidden="true"></i></span></a>')
 
 def prices_all(title="השירותים והמחירים", small="לוחצים על שירות כדי לראות את כל המחירים, מסמנים ושולחים לי בוואטסאפ.", open_ids=(), h="h2", alt=False, link=False):
     notes = "".join(f"<li>{x}</li>" for x in PRICE_NOTES[1:])
