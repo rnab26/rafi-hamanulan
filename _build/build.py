@@ -373,7 +373,7 @@ a.acc{display:block;color:inherit;text-decoration:none;background:#fff}a.acc .ac
 .prows{list-style:none;margin:0;padding:0}.prows li{border-bottom:1px dashed var(--line)}.prows label{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer}.prows li span{flex:1}
 .pick{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:2px solid #B8C4D4;border-radius:7px;flex:none;display:grid;place-items:center;margin:0;background:#fff}
 .pick:checked{background:var(--wa);border-color:var(--wa)}.pick:checked::after{content:"✓";color:#fff;font-weight:700;font-size:15px}
-.prows li.psub{border:0;margin:18px 0 6px;padding:10px 14px;font-weight:700;font-size:16px;color:#fff;background:var(--blue);border-radius:12px}.prows li.psub:first-child{margin-top:4px}
+.prows li.psub{border:0;margin:18px 0 6px;padding:10px 14px;font-weight:700;font-size:16px;color:#fff;background:var(--blue);border-radius:12px}.psub .incl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:500}.psub .incl span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;white-space:nowrap}.prows li.psub:first-child{margin-top:4px}
 .prows b s{display:block;color:#DC2626;font-weight:500;font-size:.8em;text-align:center;text-decoration-thickness:2px}.prows b:has(s){text-align:center;color:var(--green)}
 .prows li:has(.pick:checked){background:#F0FAF3;border-radius:10px}
 .pick:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -747,18 +747,20 @@ def guide_body(slug, title, im, desc, sections):
 # ------------------------------------------------------------------ MÉTHODE DE PRIX (fournie par Raphaël le 7 nov. 2026)
 # (id, titre, image, note, [(libellé, prix ₪ ou None, texte du prix)], pages de service où afficher le bloc)
 PRICES = [
-# Rangée : (libellé, prix ₪, texte de prix ou None, vignette[, ancien prix barré]) ; ("#", "titre") = sous-titre
+# Rangée : (libellé, prix ₪, texte de prix ou None, vignette[, ancien prix barré]) ; ("#", "titre"[, (ce que le prix comprend…)]) = sous-titre
+# 7 déc. 2026 (Rafi) : les prix « פריצה + … » prêtaient à confusion (630 ₪ lu comme le prix du seul cylindre) → le sous-titre
+# affiche ce que le prix comprend (pastilles) et chaque ligne commence par « פריצה + ».
 ("fp", "פריצת דלתות", "p-open", "פריצה + צילינדר חדש לבחירתכם, כולל התקנה. המחיר תלוי בצילינדר.",
  [("#", "דלת טרוקה"),
-  ("פתיחת דלת טרוקה (נטרקה ולא ננעלה)", 200, None, "t-latch"),
-  ("#", "פריצה + החלפת צילינדר בפלדלת"),
-  ("מגנום · 5 מפתחות", 630, None, "t-magnum320"),
-  ("מגנום · 5 מפתחות + כרטיס שכפול", 660, None, "t-magnum360"),
-  ("רב-בריח · 5 מפתחות + כרטיס שכפול", 690, None, "t-rav390"),
-  ("KEYLOCX של רב-בריח", 800, None, "t-keylocx"),
-  ("לוקסיס של רב-בריח", 900, None, "t-loksis"),
-  ("מולטילוק MTL600", 900, None, "t-mtl600"),
-  ("מולטילוק MTL800", 1070, None, "t-mtl800")], ["door-opening", "cylinder"]),
+  ("פתיחת דלת טרוקה (נטרקה ולא ננעלה)", 250, None, "t-latch"),   # 200 → 250 le 7 déc. 2026 (Rafi)
+  ("#", "פריצה + החלפת צילינדר בפלדלת", ("🔓 פריצת הדלת", "🔑 צילינדר חדש", "🔧 התקנה")),
+  ("פריצה + צילינדר מגנום · 5 מפתחות", 630, None, "t-magnum320"),
+  ("פריצה + צילינדר מגנום · 5 מפתחות + כרטיס שכפול", 660, None, "t-magnum360"),
+  ("פריצה + צילינדר רב-בריח · 5 מפתחות + כרטיס שכפול", 690, None, "t-rav390"),
+  ("פריצה + צילינדר KEYLOCX של רב-בריח", 800, None, "t-keylocx"),
+  ("פריצה + צילינדר לוקסיס של רב-בריח", 900, None, "t-loksis"),
+  ("פריצה + צילינדר מולטילוק MTL600", 900, None, "t-mtl600"),
+  ("פריצה + צילינדר מולטילוק MTL800", 1070, None, "t-mtl800")], ["door-opening", "cylinder"]),
 ("cyl", "החלפת צילינדר בפלדלת", "p-cyl", "המחיר כולל את הצילינדר וההתקנה. אפשר גם עם כפתור פנימי במקום מפתח – באותו מחיר.",
  [("#", "צילינדרים איכותיים"),
   ("רב-בריח · 5 מפתחות + כרטיס שכפול", 390, None, "t-rav390"),
@@ -775,12 +777,12 @@ PRICES = [
   ("סט ידיות לדלת פשוטה / דלת פנים", 150, None, "t-inthandles"),
   ("החלפת צילינדר פשוט + 3 מפתחות", 240, None, "t-simplecyl"), ("החלפת מנגנון", 250, None, "t-intlock.svg"),
   ("החלפת מנגנון + צילינדר", 430, None, "t-intdoor", 500),
-  ("#", "דלתות פנים – פריצה + החלפה"),
+  ("#", "דלתות פנים – פריצה + החלפה", ("🔓 פריצת הדלת", "⚙️ חלקים חדשים", "🔧 התקנה")),
   ("פריצה + החלפת מנגנון (ללא צילינדר)", 300, None, "t-intmech", 350), ("פריצה + החלפת מנגנון + צילינדר", 470, None, "t-intdoor", 550),
   ("#", "שער כניסה חיצוני – החלפה"),
   ("החלפת מנגנון שער כניסה", 250, None, "p-entrance"),
   ("החלפת מנגנון + צילינדר בשער כניסה", 430, None, "p-entrance", 500),
-  ("#", "שער כניסה חיצוני – פריצה + החלפה"),
+  ("#", "שער כניסה חיצוני – פריצה + החלפה", ("🔓 פריצת השער", "⚙️ חלקים חדשים", "🔧 התקנה")),
   ("פריצה + החלפת מנגנון + צילינדר בשער כניסה", 470, None, "p-entrance", 550)], ["lock-repair", "door-opening"]),
 ("safe", "כספות ותיבות דואר", "safe", "בכספות גדולות ומיוחדות מתווספים 100 ₪ לכל שכבת פלדה – זה נקבע רק במקום, בזמן הפריצה.",
  [("#", "כספות"),
@@ -824,7 +826,9 @@ def _from(rows):
 def acc_block(g, open_=False):   # une catégorie = un menu déroulant (photo + titre + « dès X ₪ »)
     gid, title, im, note, rows, _ = g
     def row(r):
-        if r[0] == "#": return f'<li class="psub">{r[1]}</li>'
+        if r[0] == "#":
+            inc = f'<span class="incl">המחיר כולל: {" + ".join(f"<span>{x}</span>" for x in r[2])}</span>' if len(r) > 2 else ""
+            return f'<li class="psub">{r[1]}{inc}</li>'
         l, p, t, th = r[:4]; was = r[4] if len(r) > 4 else None
         old = f'<s>{was} ₪</s>' if was else ""
         return (f'<li><label><input type="checkbox" class="pick" data-l="{title} – {l}" data-p="{p or ''}" data-t="{price_txt(p, t)}">'
@@ -920,7 +924,7 @@ offers = [{"@type":"Offer","priceCurrency":"ILS","price":p,"itemOffered":{"@type
 PRICES_BODY = (hero("מחירון מנעולן", "מחירים ברורים, כולל חלקים והתקנה. המחיר הסופי נאמר לפני העבודה.", photo="p-cyl", alt="צילינדרים", crumb=crumb_html("מחירון"))
     + prices_all("כל המחירים", "לוחצים על שירות כדי לפתוח.") + f'<section class="sec" style="padding-top:0"><div class="wrap">{NIGHT_CARD}</div></section>' + area_sec() + band())
 pages.append(("prices", page("prices", f"מחירון מנעולן – פריצת דלת, החלפת צילינדר, כספות | {NAME}",
-    "מחירון רפי המנעולן: פתיחת דלת טרוקה 200 ₪, פריצה + החלפת צילינדר מ-630 ₪, החלפת צילינדר מ-330 ₪, כספות ומנגנונים. כולל חלקים והתקנה.",
+    "מחירון רפי המנעולן: פתיחת דלת טרוקה 250 ₪, פריצה + החלפת צילינדר מ-630 ₪ (כולל פריצה, צילינדר חדש והתקנה), החלפת צילינדר מ-330 ₪, כספות ומנגנונים. כולל חלקים והתקנה.",
     PRICES_BODY, [business(ALL), {"@type":"OfferCatalog","name":"מחירון","provider":{"@id":BIZ_ID},"itemListElement":offers},
                   crumbs_ld([("ראשי", SITE_URL+"/"), ("מחירון", url_of("prices"))])])))
 with open(f"{OUT}/prices.html", "w") as f: f.write(pages[-1][1])
