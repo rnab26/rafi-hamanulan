@@ -79,6 +79,8 @@
 
 - 6 déc. 2026 (suivi) : Shabbat 11–12 déc. → reprise samedi **19:00** (havdala 17:16) : site, calendriers des 2 campagnes et composant Appel (sam. 19:00–23:45) mis à jour. Négatifs « שעון », « שי המנעולן » ajoutés aux 2 campagnes. Nouvel avis 5★ (Liat, 4 déc. ; 13 avis) non répondu (à faire en session avec Rafi). 50/50 indexées.
 
+- 7 déc. 2026 (suivi) : nouvelle action de conversion Google « AI-qualified call leads » (appels passés depuis l'annonce, créée automatiquement, principale) = les 2 contacts du 6 déc. ; « Clic WhatsApp » marquée « mal configurée » = simplement aucun clic WhatsApp depuis le 25 nov. (code identique au bouton d'appel, qui marche). Négatif « איך מחליפים » ajouté aux 2 campagnes (94 chacune).
+
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
 - Cloudflare : secret réseau Bearer sur `api.cloudflare.com` (token « claude », Zone DNS Edit, All zones, sans expiration), vérifié OK le 3 nov. Zone rafihamanulan.co.il = `5c83406223612057357ae7ed46edbee6` : 2 CNAME (@, www → rafi-hamanulan.onrender.com, DNS only) + TXT google-site-verification (ne pas supprimer).
