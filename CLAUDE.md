@@ -82,6 +82,8 @@
 
 - 6 déc. 2026 (suivi) : Shabbat 11–12 déc. → reprise samedi **19:00** (havdala 17:16) : site, calendriers des 2 campagnes et composant Appel (sam. 19:00–23:45) mis à jour. Négatifs « שעון », « שי המנעולן » ajoutés aux 2 campagnes. Nouvel avis 5★ (Liat, 4 déc. ; 13 avis) non répondu (à faire en session avec Rafi). 50/50 indexées.
 
+- 8 déc. 2026 (suivi) : mot-clé « איבדתי מפתחות » (#2, groupe פריצת דלתות) mis en PAUSE par la règle des 40 ₪ (49,59 ₪ en 2 clics le 7 déc., 0 contact ; termes masqués par Google) — à retester si Rafi y tient. Négatif « הרקולס מנעולים » (concurrent) ajouté aux 2 campagnes (95 chacune).
+
 - 7 déc. 2026 (suivi) : nouvelle action de conversion Google « AI-qualified call leads » (appels passés depuis l'annonce, créée automatiquement, principale) = les 2 contacts du 6 déc. ; « Clic WhatsApp » marquée « mal configurée » = simplement aucun clic WhatsApp depuis le 25 nov. (code identique au bouton d'appel, qui marche). Négatif « איך מחליפים » ajouté aux 2 campagnes (94 chacune).
 
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
