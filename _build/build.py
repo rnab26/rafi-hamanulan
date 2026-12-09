@@ -33,6 +33,11 @@ CALLBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSf5sx8Da9B3xSk8c0ei16F
 CALLBACK_FIELDS = {"phone": "entry.169157880", "name": "entry.970621745", "page": "entry.480057907"}
 CONTENT_DATE = "2026-11-23"                      # date de dernière mise à jour du contenu (sitemap, articles) – à changer quand le contenu change
 ETA_MIN = 25                                        # délai d'arrivée annoncé (minutes)
+# Prix sur les pages où arrivent les pubs (accueil, villes, services) — décision de Rafi du 9 déc. 2026 (« les gens volent les prix et comparent ») :
+# False = seulement « à partir de X ₪ » par catégorie (lien vers prices.html) + encadré « appelez, je vous donne le prix exact » ;
+#         la liste complète reste sur prices.html (et dans llms.txt / schema).
+# True  = remettre la liste détaillée partout comme avant le 9 déc. (menus déroulants avec tous les prix, bandeau de nuit, cases à cocher WhatsApp).
+FULL_PRICES_ON_LANDING = False
 # Majoration selon l'heure de l'appel (fournie par Raphaël le 7 nov. 2026) : (heure début, heure fin, ₪). Jamais plus de 150 ₪.
 NIGHT_TIERS = [(20, 22, 50), (22, 24, 100), (0, 8, 150)]   # pas de supplément de 08:00 à 20:00 (Rafi, 18 nov.)
 NIGHT_MAX = 150
@@ -966,8 +971,13 @@ def acc_link(g):   # pages villes : même carte que le menu fermé, mais renvoie
             f'<span><b>{_tic(GROUP_ICONS.get(gid))}{title}</b><small>{FROM_TXT(_from(rows))}</small></span><i aria-hidden="true"></i></span></a>')
 
 PICK_TXT = t("לוחצים על שירות כדי לראות את כל המחירים, מסמנים ושולחים לי בוואטסאפ.", "Touchez un service pour voir tous les prix, cochez et envoyez-moi sur WhatsApp.", "Tap a service to see all prices, tick what you need and send it to me on WhatsApp.")
-def prices_all(title=None, small=None, open_ids=(), h="h2", alt=False, link=False):
+SIMPLE_TXT = t("מחירי התחלה. המחיר המדויק – בטלפון, לפני העבודה.", "Prix de départ. Le prix exact se donne au téléphone, avant le travail.", "Starting prices. The exact price is given on the phone, before the job.")
+CALL_BOX = ('<div class="cta-box"><b>' + t("המחיר המדויק תלוי במנעול שלכם – התקשרו ואגיד לכם מיד.", "Le prix exact dépend de votre serrure : appelez-moi, je vous le dis tout de suite.", "The exact price depends on your lock: call me and I'll tell you right away.") + '</b>')
+def prices_all(title=None, small=None, open_ids=(), h="h2", alt=False, link=False, simple=False):
     title = title or t("השירותים והמחירים", "Services et prix", "Services and prices")
+    if simple:   # FULL_PRICES_ON_LANDING = False : cartes « à partir de » + encadré d'appel, sans détail
+        return (f'<section class="sec{" alt" if alt else ""}" id="prix"><div class="wrap"><{h} class="sh">{title}<small>{SIMPLE_TXT}</small></{h}>'
+                f'<div class="accs">{"".join(acc_link(g) for g in PRICES)}</div>{CALL_BOX}{cta()}</div></div></section>')
     small = small or PICK_TXT
     notes = "".join(f"<li>{x}</li>" for x in PRICE_NOTES[1:])
     return (f'<section class="sec{" alt" if alt else ""}" id="prix"><div class="wrap"><{h} class="sh">{title}<small>{small}</small></{h}>{NIGHT_BANNER}'
@@ -993,7 +1003,7 @@ body = (hero(t("מנעולן קרוב אליכם", "Un serrurier près de chez v
              t(f"פריצת דלתות, צילינדרים, מנעולים וכספות בכל אזור {REGION}. אצלכם תוך כ-{ETA_MIN} דקות.",
                f"Ouverture de portes, cylindres, serrures et coffres-forts dans tout le {REGION_L}. Chez vous en {ETA_MIN} minutes environ.",
                f"Door opening, cylinders, locks and safes across the {REGION_L}. At your door in about {ETA_MIN} minutes."))
-        + prices_all() + gallery_sec()
+        + prices_all(simple=not FULL_PRICES_ON_LANDING) + gallery_sec()
         + f'<section class="sec"><div class="wrap aboutmini"><img src="img/rafi.webp" alt="{BRAND}" width="480" height="480" class="aboutpic" loading="lazy" decoding="async">'
           + t('<div><h2>מי אני</h2><p>כ-15 שנות ניסיון – 10 שנים בישראל ו-5 בצרפת. לא יוצא מלקוח לפני שהכול חוזר לעבוד, ונותן אחריות על העבודה.</p><a href="about.html">עוד עליי ›</a></div>',
               '<div><h2>Qui suis-je</h2><p>Environ 15 ans d\'expérience – 10 ans en Israël et 5 en France. Je ne pars jamais de chez un client avant que tout remarche, et je garantis mon travail.</p><a href="about.html">En savoir plus ›</a></div>',
@@ -1032,7 +1042,7 @@ for s, n, b, hood in CITIES:
               f"Door opening, cylinder and lock mechanism replacement, safe opening – for homes and businesses, with a clear price before the job.")
     body = (hero(LOC, t(f"פורץ דלתות ומנעולים {b}. אצלכם תוך כ-{ETA_MIN} דקות.", f"Ouverture de portes et de serrures {b}. Chez vous en {ETA_MIN} minutes environ.", f"Doors and locks opened {b}. At your door in about {ETA_MIN} minutes."), crumb=crumb_html(LOC))
             + f'<section class="sec"><div class="wrap"><h2>{LOC}</h2><p>{CITY_TEXT[s][0]} {intro}</p>{nearby_html(s)}</div></section>'
-            + prices_all(t(f"שירותי מנעולן {b}", f"Services de serrurerie {b}", f"Locksmith services {b}"), PICK_TXT, link=True)
+            + prices_all(t(f"שירותי מנעולן {b}", f"Services de serrurerie {b}", f"Locksmith services {b}"), PICK_TXT, link=True, simple=not FULL_PRICES_ON_LANDING)
             + faq_sec(faq) + area_sec(t("עוד אזורים", "Autres zones", "Other areas"), current=s) + band())
     pages.append((s, page(s,
         t(f"מנעולן {b} – הגעה תוך כ-{ETA_MIN} דק׳ | {NAME}", f"Serrurier {b} – sur place en ~{ETA_MIN} min | {BRAND}", f"Locksmith {b} – there in ~{ETA_MIN} min | {BRAND}"),
@@ -1049,7 +1059,7 @@ for s, n, im, tx, items, kw in SERVICES:
     faq = FAQ[1:3] + FAQ[:1] + FAQ[3:]
     body = (hero(t(f"{n} – מגיע אליכם", f"{n} – je viens chez vous", f"{n} – I come to you"),
                  t(f"{tx} אצלכם תוך כ-{ETA_MIN} דקות.", f"{tx} Chez vous en {ETA_MIN} minutes environ.", f"{tx} At your door in about {ETA_MIN} minutes."), photo=im, alt=n, crumb=crumb_html(n))
-            + prices_all(t("מחירים", "Prix", "Prices"), t("סמנו מה אתם צריכים ושלחו לי בוואטסאפ. שאר השירותים – באותו עמוד, למטה.", "Cochez ce dont vous avez besoin et envoyez-le-moi sur WhatsApp. Les autres services sont plus bas sur la page.", "Tick what you need and send it to me on WhatsApp. The other services are further down the page."), [g[0] for g in PRICES if s in g[5]][:1])
+            + prices_all(t("מחירים", "Prix", "Prices"), t("סמנו מה אתם צריכים ושלחו לי בוואטסאפ. שאר השירותים – באותו עמוד, למטה.", "Cochez ce dont vous avez besoin et envoyez-le-moi sur WhatsApp. Les autres services sont plus bas sur la page.", "Tick what you need and send it to me on WhatsApp. The other services are further down the page."), [g[0] for g in PRICES if s in g[5]][:1], simple=not FULL_PRICES_ON_LANDING)
             + f'<section class="sec alt"><div class="wrap"><h2>{t("מה כולל השירות", "Ce que comprend le service", "What the service includes")}<small>{kw} – {t("המחיר נקבע ומאושר מראש.", "le prix est fixé et accepté à l\'avance.", "the price is set and agreed in advance.")}</small></h2><ul class="incl">{inc}</ul></div></section>'
             + faq_sec(faq) + area_sec() + more_sec() + band())
     svc = {"@type":"Service","name":n,"serviceType":n,"provider":{"@id":BIZ_ID},"areaServed":[{"@type":"City","name":c} for c in ALL],"description":tx}
