@@ -86,6 +86,8 @@
 
 - 8 déc. 2026 (suivi) : mot-clé « איבדתי מפתחות » (#2, groupe פריצת דלתות) mis en PAUSE par la règle des 40 ₪ (49,59 ₪ en 2 clics le 7 déc., 0 contact ; termes masqués par Google) — à retester si Rafi y tient. Négatif « הרקולס מנעולים » (concurrent) ajouté aux 2 campagnes (95 chacune).
 
+- 9 déc. 2026 (suivi) : mot-clé « פריצה והחלפת צילינדר » (#2) mis en PAUSE par la règle des 40 ₪ (49,26 ₪, 2 clics, 0 contact sur 14 jours). Négatifs hors zone « גבעתיים », « בגבעתיים », « קריות », « בקריות » ajoutés aux 2 campagnes (111 chacune selon le compteur de la page). Search Console : les demandes d'indexation passent aussi par le NAVIGATEUR INTÉGRÉ (refamanoulan est propriétaire de la propriété, URL search.google.com/u/1/…) quand Chrome est déconnecté. Easy : reconnexion SMS nécessaire.
+
 - 7 déc. 2026 (suivi) : nouvelle action de conversion Google « AI-qualified call leads » (appels passés depuis l'annonce, créée automatiquement, principale) = les 2 contacts du 6 déc. ; « Clic WhatsApp » marquée « mal configurée » = simplement aucun clic WhatsApp depuis le 25 nov. (code identique au bouton d'appel, qui marche). Négatif « איך מחליפים » ajouté aux 2 campagnes (94 chacune).
 
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
