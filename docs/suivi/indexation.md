@@ -15,6 +15,7 @@ Quota Google : environ 10 demandes par jour. Ne pas redemander une URL dans les 
 | 2026-11-25 | kfar-vitkin, kfar-haim, kfar-yedidya, beit-yitzhak, kfar-netter, tel-yitzhak, bnei-zion, about, pardesiya | 9 « Indexation demandée » confirmées, pas de quota atteint. État API avant : 40/50 |
 | 2026-12-08 | fr, en, cylinder-fr, cylinder-en, door-opening-fr, door-opening-en, prices-fr, prices-en, netanya-fr, netanya-en | 10 demandées (8 « Indexation demandée » vues à l'écran, cylinder-en et door-opening-fr enchaînées sans relecture). État API avant : 49 pages hébreu indexées, 100 pages fr/en (en ligne depuis le 7 déc.) « inconnues de Google ». Reste 90 pages fr/en : 10 par jour, ou attendre la lecture du sitemap. |
 | 2026-12-09 | kfar-saba-fr, kfar-saba-en, raanana-fr, raanana-en, herzliya-fr, herzliya-en, lock-repair-fr, lock-repair-en, safe-fr, safe-en | 10 « Indexing requested » confirmées (navigateur intégré, compte refamanoulan propriétaire, Chrome déconnecté au départ). État API avant : les 10 pages demandées le 8 déc. sont indexées ; 89 pages fr/en « inconnues ». |
+| 2026-12-10 | hadera-fr | « Indexing requested » ; hadera-en → « Quota exceeded » (arrêt). État API avant : 15 pages fr/en indexées, le reste « inconnues ». Reprendre à hadera-en. |
 
 Reste à demander (au 23 nov.) : jisr-az-zarqa, pardesiya, kfar-vitkin, kfar-haim, kfar-yedidya, beit-yitzhak, kfar-netter, tel-yitzhak, bnei-zion, about (nouvelle page du 23 nov.) — vérifier d'abord leur état avec index_inspect.
 
