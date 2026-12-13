@@ -94,6 +94,8 @@
 
 - 11 déc. 2026 (suivi) : négatifs « בבת ים », « לשעון », « מרכז הבטיחות » ajoutés aux 2 campagnes (123 chacune). Google (résumé IA) cite une fiche Easy « רפי המנעולן - הר שגיא 3, נתניה » (« פריצות לדירות ורכבים ») qui n'est pas celle de Rafi → à voir avec lui. Sélecteur de dates Ads volet masqué : `resize_window` 1400×2000, clic par coordonnées sur le bouton de période (~598,62) puis sur « Yesterday » : le tableau se met à jour.
 
+- 13 déc. 2026 (suivi) : « החלפת צילינדר » à 44,69 ₪ / 14 j sans contact LAISSÉ ACTIF (service voulu par Rafi, dernier mot-clé actif du groupe, test prix en cours) : à trancher au bilan du 17 déc. Négatifs : la page n'affiche que 50 lignes sur 3 pages → parcourir toutes les pages avant d'ajouter (5 doublons saisis par erreur, sans effet). Indexation fr/en : 22/100, 30 « découvertes ». PIÈGE PowerShell : [IO.File] utilise le dossier du PROCESSUS, pas celui de cd → chemins absolus.
+
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
 - Cloudflare : secret réseau Bearer sur `api.cloudflare.com` (token « claude », Zone DNS Edit, All zones, sans expiration), vérifié OK le 3 nov. Zone rafihamanulan.co.il = `5c83406223612057357ae7ed46edbee6` : 2 CNAME (@, www → rafi-hamanulan.onrender.com, DNS only) + TXT google-site-verification (ne pas supprimer).
