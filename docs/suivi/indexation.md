@@ -18,6 +18,7 @@ Quota Google : environ 10 demandes par jour. Ne pas redemander une URL dans les 
 | 2026-12-10 | hadera-fr | « Indexing requested » ; hadera-en → « Quota exceeded » (arrêt). État API : 20/100 pages fr/en indexées, le reste « inconnues ». Reprendre à hadera-en. |
 | 2026-12-11 | hadera-en, hod-hasharon-fr, hod-hasharon-en, caesarea-fr, caesarea-en, even-yehuda-fr, even-yehuda-en, ramat-hasharon-fr, ramat-hasharon-en, kfar-yona-fr | 10 « Indexing requested » (navigateur intégré), pas de quota atteint. État API avant : 21/100 pages fr/en indexées. Reprendre à kfar-yona-en. |
 | 2026-12-13 | kfar-yona-en, tel-mond-fr, tel-mond-en, kadima-zoran-fr, kadima-zoran-en, or-akiva-fr, or-akiva-en, binyamina-fr, binyamina-en, pardes-hanna-fr | 10 « Indexing requested » (navigateur intégré ; tel-mond-en OK au 2e essai), pas de quota atteint. État API avant : hébreu 50/50, fr/en 22/100 indexées, 30 « découvertes », 48 inconnues. Reprendre à pardes-hanna-en. |
+| 2026-12-14 | aucune | « Quota exceeded » dès pardes-hanna-en (navigateur intégré). État API : pardes-hanna-en, tayibe-fr, tira-fr, qalansawe-fr, pardesiya-fr « inconnues ». Reprendre à pardes-hanna-en. |
 
 Reste à demander (au 23 nov.) : jisr-az-zarqa, pardesiya, kfar-vitkin, kfar-haim, kfar-yedidya, beit-yitzhak, kfar-netter, tel-yitzhak, bnei-zion, about (nouvelle page du 23 nov.) — vérifier d'abord leur état avec index_inspect.
 
