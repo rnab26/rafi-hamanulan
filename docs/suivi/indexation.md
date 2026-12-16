@@ -20,7 +20,7 @@ Quota Google : environ 10 demandes par jour. Ne pas redemander une URL dans les 
 | 2026-12-13 | kfar-yona-en, tel-mond-fr, tel-mond-en, kadima-zoran-fr, kadima-zoran-en, or-akiva-fr, or-akiva-en, binyamina-fr, binyamina-en, pardes-hanna-fr | 10 « Indexing requested » (navigateur intégré ; tel-mond-en OK au 2e essai), pas de quota atteint. État API avant : hébreu 50/50, fr/en 22/100 indexées, 30 « découvertes », 48 inconnues. Reprendre à pardes-hanna-en. |
 | 2026-12-14 | aucune | « Quota exceeded » dès pardes-hanna-en (navigateur intégré). État API : pardes-hanna-en, tayibe-fr, tira-fr, qalansawe-fr, pardesiya-fr « inconnues ». Reprendre à pardes-hanna-en. |
 | 2026-12-15 | pardes-hanna-en, tayibe-fr, tayibe-en, tira-fr, tira-en, qalansawe-fr, qalansawe-en, pardesiya-fr, pardesiya-en, jisr-az-zarqa-fr | 10 « Indexing requested » (navigateur intégré), pas de quota atteint. Tableau de bord : 72 indexées. Reprendre à jisr-az-zarqa-en. |
-| 2026-12-15 | pardes-hanna-en, tayibe-fr, tayibe-en, tira-fr, tira-en, qalansawe-fr, qalansawe-en, pardesiya-fr, pardesiya-en, jisr-az-zarqa-fr | 10 « Indexing requested » (navigateur intégré), pas de quota atteint. Tableau de bord : 72 indexées. Reprendre à jisr-az-zarqa-en. |
+| 2026-12-16 | aucune | jisr-az-zarqa-en : « problem submitting your indexing request » ; security-fr : « Quota exceeded » (navigateur intégré). API : jisr-az-zarqa-en, security-fr, about-fr, guide-cylinder-fr « inconnues ». Reprendre à jisr-az-zarqa-en. |
 
 Reste à demander (au 23 nov.) : jisr-az-zarqa, pardesiya, kfar-vitkin, kfar-haim, kfar-yedidya, beit-yitzhak, kfar-netter, tel-yitzhak, bnei-zion, about (nouvelle page du 23 nov.) — vérifier d'abord leur état avec index_inspect.
 
