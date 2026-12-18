@@ -28,3 +28,4 @@ Reste à demander (au 23 nov.) : jisr-az-zarqa, pardesiya, kfar-vitkin, kfar-hai
 Au 25 nov. : tout le reste demandé ; ne rien redemander avant le 2 déc., revérifier l'état avec index_inspect.
 
 Au 24 nov. : reste pardesiya (à revérifier), kfar-vitkin, kfar-haim, kfar-yedidya, beit-yitzhak, kfar-netter, tel-yitzhak, bnei-zion, about.
+| 2026-12-18 | guide-broken-key-en | « Indexing requested » (navigateur intégré, avant : « URL is unknown to Google »), puis « Quota exceeded » sur guide-after-burglary-fr. Reprendre à guide-after-burglary-fr. |
