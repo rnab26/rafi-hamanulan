@@ -103,6 +103,7 @@
 - 18 déc. 2026 (suivi) : annonces toujours arrêtées ; nouveau bandeau « verify your payment method » (Amex ••9706 et Mastercard ••5458 refusées, une Visa ••4681 apparaît dans les moyens), solde 499,09 ₪ ; Easy 285,48 ₪ en déc., 2 demandes de service, 0 vue du numéro ; indexation : 1 URL puis quota.
 - 20 déc. 2026 (suivi) : annonces toujours arrêtées (solde 484,57 ₪) ; Shabbat 25–26 déc. inchangé (13:15 / 19:00) ; 10 indexations demandées sans quota ; Easy 285,48 ₪, 0 vue du numéro.
 - 21 déc. 2026 (suivi) : annonces toujours arrêtées (solde 484,57 ₪, 7e jour) ; 7 indexations puis quota ; nouvel avis 5★ (Daniel, 20 déc.) non répondu ; Easy inchangé (285,48 ₪, 0 vue du numéro).
+- 22 déc. 2026 (suivi) : annonces toujours arrêtées (8e jour, solde 484,57 ₪) ; Shabbat 25–26 déc. déjà en place ; indexation : quota dès la 1re URL ; aucun nouvel e-mail ; Easy inchangé.
 
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
