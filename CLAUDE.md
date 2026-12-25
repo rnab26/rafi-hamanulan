@@ -106,6 +106,7 @@
 - 22 déc. 2026 (suivi) : annonces toujours arrêtées (8e jour, solde 484,57 ₪) ; Shabbat 25–26 déc. déjà en place ; indexation : quota dès la 1re URL ; aucun nouvel e-mail ; Easy inchangé.
 - 23 déc. 2026 (suivi) : annonces toujours arrêtées (9e jour, solde 484,57 ₪) ; 10 indexations demandées (reprendre à kfar-netter-en) ; aucun nouvel e-mail ; Easy 331,49 ₪ en déc., 0 vue du numéro.
 - 24 déc. 2026 (suivi) : annonces toujours arrêtées (10e jour, solde 484,57 ₪) ; horaires exceptionnels fiche 25–26 déc. posés (en examen) ; 10 indexations (reste privacy-en) ; aucun nouvel e-mail ; Easy 372,42 ₪ en déc., 0 vue du numéro.
+- 25 déc. 2026 (suivi) : annonces toujours arrêtées (11e jour, solde 484,57 ₪) ; indexation : hébreu 50/50, fr/en 91/100, les 9 restantes (lot du 11 déc.) redemandées ; avis 5★ (Yoni, 24 déc.) non répondu ; Easy : reconnexion SMS nécessaire. Contrôle des 150 URL par l'API : ~7 s par URL en série → 6 lots parallèles de gsc-call.mjs.
 
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
