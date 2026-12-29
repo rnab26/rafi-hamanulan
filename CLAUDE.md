@@ -109,6 +109,7 @@
 - 25 déc. 2026 (suivi) : annonces toujours arrêtées (11e jour, solde 484,57 ₪) ; indexation : hébreu 50/50, fr/en 91/100, les 9 restantes (lot du 11 déc.) redemandées ; avis 5★ (Yoni, 24 déc.) non répondu ; Easy : reconnexion SMS nécessaire. Contrôle des 150 URL par l'API : ~7 s par URL en série → 6 lots parallèles de gsc-call.mjs.
 - 27 déc. 2026 (suivi) : annonces toujours arrêtées (13e jour, solde 484,57 ₪) ; **150/150 pages indexées** (plus rien à demander) ; test insertion de mot-clé non concluant (1 clic depuis le 14 déc.) → titre gardé, bilan 14 jours après la reprise ; Shabbat 1er–2 janv. inchangé (13:15 / 19:00) ; Easy : reconnexion nécessaire.
 - 28 déc. 2026 (suivi) : annonces toujours arrêtées (14e jour, solde 484,57 ₪) ; Google affiche aussi « New form of payment required – current payment methods can't be charged » → il faut une NOUVELLE carte ; Shabbat 1er–2 janv. inchangé ; aucun e-mail ; Easy : reconnexion SMS nécessaire (Chrome et intégré).
+- 29 déc. 2026 (suivi) : annonces toujours arrêtées (15e jour, solde 484,57 ₪, Google affiche maintenant « Account balance is overdue ») ; fin des 2 campagnes au 2 janv. 2027 relue ; calendriers et Shabbat 1er–2 janv. justes ; aucun e-mail ; Easy : reconnexion SMS nécessaire.
 
 ## Accès API (secrets de l'environnement, 3 nov. 2026)
 - Render : secret réseau Bearer sur `api.render.com` (clé « claude-env »), vérifié OK le 3 nov. Service `srv-dbj7en142hec73c7ntc0` (publishPath public, autoDeploy yes, 2 domaines vérifiés). Les clés ne sont jamais visibles : le proxy les ajoute.
